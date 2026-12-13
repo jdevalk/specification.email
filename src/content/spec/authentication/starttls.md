@@ -38,7 +38,7 @@ Advertise `STARTTLS` on every MX host, including backup MX hosts and any run by 
 
 Apply the same TLS parameters as for a website: TLS 1.2 and 1.3 only, no insecure renegotiation, no 0-RTT, extended master secret, a sound cipher order, and adequate certificate key and signature algorithms. [The Website Specification's HTTPS and TLS page](https://specification.website/spec/security/https-tls/) has the full checklist.
 
-For TLS 1.2, disable static finite-field Diffie-Hellman suites as required by RFC 10015. Prefer ephemeral key exchange.
+For TLS 1.2, RFC 10015 prohibits finite-field Diffie-Hellman (static and ephemeral) and RSA key exchange, and discourages static ECDH. Offer ECDHE suites instead.
 
 With opportunistic delivery, sender policy determines whether to continue after a certificate error, retry in plaintext or defer delivery. Senders enforcing [MTA-STS](/spec/authentication/mta-sts/) or an applicable [DANE](/spec/authentication/dane-for-smtp/) policy must withhold delivery if its TLS requirements fail.
 

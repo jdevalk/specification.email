@@ -1,7 +1,7 @@
 ---
 title: Tracking pixels and remote images
 category: privacy
-summary: Assess tracking permission separately from permission to send. Minimize collected data and keep essential behavior independent of open tracking.
+summary: Assess tracking permission separately from permission to send. Minimise collected data and keep essential behaviour independent of open tracking.
 status: recommended
 order: 1
 updated: "2026-12-13"
@@ -30,7 +30,7 @@ The signal can expose timing, address, device, and network data, but proxies and
 
 Check the rules for each recipient jurisdiction before embedding a tracking resource. In the UK, PECR covers pixels under its storage and access rules. In France, the CNIL describes a narrow exemption for managing delivery to inactive recipients. It does not cover ordinary campaign open statistics.
 
-Where prior consent is required, omit the pixel until consent is recorded and remove it from future sends after withdrawal. Document the purpose, minimize logged fields and set a retention limit. Measure completed actions where possible.
+Where prior consent is required, omit the pixel until consent is recorded and remove it from future sends after withdrawal. Document the purpose, minimise logged fields and set a retention limit. Measure completed actions where possible.
 
 ## Common mistakes
 

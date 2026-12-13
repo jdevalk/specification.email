@@ -28,7 +28,7 @@ Alignment makes authentication meaningful to recipients and gives domain owners 
 
 ## How to implement
 
-Publish a TXT record at `_dmarc.example.com` for the domain `example.com`. Start with `p=none` and an aggregate reporting address, for example `v=DMARC1; p=none; rua=mailto:dmarc@example.com`. Inventory legitimate senders and test subdomains. RFC 9989 uses a DNS tree walk for policy discovery. Compare inherited policies with what older receivers find using public suffix lists. The `pct` tag is obsolete, so avoid relying on it for a gradual rollout.
+Publish a TXT record at `_dmarc.example.com` for the domain `example.com`. Start with `p=none` and an aggregate reporting address, for example `v=DMARC1; p=none; rua=mailto:dmarc@example.com`. Inventory legitimate senders and test subdomains. RFC 9989 uses a DNS tree walk for policy discovery. Compare inherited policies with what older receivers find using public suffix lists. The `pct` tag is obsolete; use test mode (`t=y`) for a gradual rollout instead. It asks receivers to apply one level below the published policy while you monitor reports.
 
 For domains whose users may post to [mailing lists](/spec/authentication/forwarding/), RFC 9989 advises against `p=reject`. If considering it anyway, compare at least a month of aggregate reports at `p=none` with an equally long period at `p=quarantine`. Domains publishing `p=reject` must apply valid DKIM signatures. SPF alone is insufficient because forwarding can change the sending IP.
 
