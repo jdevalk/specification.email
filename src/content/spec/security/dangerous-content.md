@@ -4,7 +4,8 @@ category: security
 summary: Do not depend on scripts, forms, embedded credentials, or untrusted active content; sanitise generated HTML and provide safe web fallbacks.
 status: avoid
 order: 3
-relatedSlugs: [safe-links, robust-layout]
+updated: "2026-12-13"
+relatedSlugs: [safe-links, responsive-layout]
 sources:
   - title: HTML Standard — The script element
     url: https://html.spec.whatwg.org/multipage/scripting.html#the-script-element

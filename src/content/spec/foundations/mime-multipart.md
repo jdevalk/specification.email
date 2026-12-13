@@ -4,7 +4,8 @@ category: foundations
 summary: Use valid MIME types, boundaries, transfer encodings, and multipart nesting so every client can select a safe representation.
 status: required
 order: 3
-relatedSlugs: [plain-text-alternative, attachments]
+updated: "2026-12-13"
+relatedSlugs: [image-blocking, attachments]
 sources:
   - title: RFC 2045 — Multipurpose Internet Mail Extensions
     url: https://www.rfc-editor.org/rfc/rfc2045
@@ -24,7 +25,7 @@ Clients need MIME structure to choose HTML or plain text, display inline images,
 
 ## How to implement
 
-Use `multipart/alternative` for equivalent plain-text and HTML bodies, ordered from least to most faithful. Wrap alternatives and attachments in `multipart/mixed`. Generate unique boundaries and declare a character set for text parts.
+Use `multipart/alternative` for equivalent plain-text and HTML bodies, ordered from least to most faithful. Include the same essential details, action URLs and unsubscribe option in plain text. Wrap alternatives and attachments in `multipart/mixed`. Generate unique boundaries and declare a character set for text parts.
 
 ## Common mistakes
 

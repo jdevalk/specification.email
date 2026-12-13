@@ -4,8 +4,12 @@ category: security
 summary: Link text, visible domains, redirects, and destination context must agree, while sensitive actions require fresh server-side authorization.
 status: required
 order: 2
+updated: "2026-12-13"
 relatedSlugs: [header-injection, data-minimisation]
 sources:
+  - title: "RFC 9110 — HTTP semantics and safe methods"
+    url: https://www.rfc-editor.org/rfc/rfc9110.html
+    publisher: IETF
   - title: Digital Identity Guidelines — Authentication and authenticator management
     url: https://pages.nist.gov/800-63-4/sp800-63b.html
     publisher: NIST
@@ -31,4 +35,4 @@ Use HTTPS, recognizable first-party domains, honest link labels, short-lived sin
 
 ## Verification
 
-Inspect rewritten delivered URLs, follow them while logged out and in the wrong account, reuse expired tokens, and confirm state changes require the intended authorization.
+Simulate a link preview with a GET request and confirm the recipient can still use the token. Inspect rewritten delivered URLs, follow them while logged out and in the wrong account, reuse expired tokens, and confirm state changes require the intended authorization.

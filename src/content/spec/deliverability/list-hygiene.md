@@ -1,13 +1,20 @@
 ---
 title: Recipient list hygiene
 category: deliverability
-summary: Send only to expected recipients, remove permanent failures, suppress complainers, and stop mailing addresses that never engage or consent.
+summary: Confirm subscriptions, suppress invalid addresses and complaints, and set a clear inactivity policy for campaigns.
 status: required
 order: 2
+updated: "2026-12-13"
 relatedSlugs: [bounce-handling, complaint-handling]
 sources:
+  - title: "Email subscription guidelines"
+    url: https://support.google.com/mail/answer/15263077
+    publisher: Google
+  - title: "RFC 3463 — Enhanced mail system status codes"
+    url: https://www.rfc-editor.org/rfc/rfc3463.html
+    publisher: IETF
   - title: Gmail email sender guidelines
-    url: https://support.google.com/a/answer/81126
+    url: https://support.google.com/mail/answer/81126
     publisher: Google
 ---
 
@@ -21,7 +28,7 @@ Repeated sends to invalid or unwilling recipients create complaints and negative
 
 ## How to implement
 
-Record the source and time of consent, confirm risky sign-ups, suppress hard bounces and complaints immediately, and define when inactive recipients stop receiving campaigns.
+Record consent and confirm subscriptions. Suppress complaints and confirmed invalid mailboxes immediately. Classify [bounce reasons](/spec/lifecycle/bounce-handling/) before removing an address. Define an inactivity period using signals beyond opens, which image proxies can distort. Check [bulk sender requirements](/spec/deliverability/bulk-senders/) for list identity and confirmation rules.
 
 ## Common mistakes
 

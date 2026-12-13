@@ -1,13 +1,20 @@
 ---
 title: DMARC alignment and policy
 category: authentication
-summary: Publish DMARC, collect reports, align SPF or DKIM with the visible From domain, and move to enforcement only after legitimate flows pass.
+summary: Publish DMARC, align SPF or DKIM with the visible From domain, monitor reports and choose a policy that accounts for forwarding and mailing lists.
 status: required
 order: 3
+updated: "2026-12-13"
 relatedSlugs: [sender-policy-framework, dkim-signatures]
 sources:
-  - title: RFC 7489 — Domain-based Message Authentication, Reporting, and Conformance
-    url: https://www.rfc-editor.org/rfc/rfc7489
+  - title: "RFC 9989 — DMARC alignment and policy"
+    url: https://www.rfc-editor.org/rfc/rfc9989.html
+    publisher: IETF
+  - title: "RFC 9990 — DMARC aggregate reporting"
+    url: https://www.rfc-editor.org/rfc/rfc9990.html
+    publisher: IETF
+  - title: "RFC 9991 — DMARC failure reporting"
+    url: https://www.rfc-editor.org/rfc/rfc9991.html
     publisher: IETF
 ---
 
@@ -21,14 +28,18 @@ Alignment makes authentication meaningful to recipients and gives domain owners 
 
 ## How to implement
 
-Start with `p=none` and aggregate reports, inventory every sender, fix alignment, then progress to quarantine or reject. Define subdomain policy and reporting destinations deliberately.
+Publish a TXT record at `_dmarc.example.com` for the domain `example.com`. Start with `p=none` and an aggregate reporting address, for example `v=DMARC1; p=none; rua=mailto:dmarc@example.com`. Inventory legitimate senders and test subdomains. RFC 9989 uses a DNS tree walk for policy discovery. Compare inherited policies with what older receivers find using public suffix lists. The `pct` tag is obsolete, so avoid relying on it for a gradual rollout.
+
+For domains whose users may post to [mailing lists](/spec/authentication/forwarding/), RFC 9989 advises against `p=reject`. If considering it anyway, compare at least a month of aggregate reports at `p=none` with an equally long period at `p=quarantine`. Domains publishing `p=reject` must apply valid DKIM signatures. SPF alone is insufficient because forwarding can change the sending IP.
+
+Keep aggregate reports separate from optional failure reports (`ruf`), which can contain personal data. Restrict access and retention. Check [bulk sender requirements](/spec/deliverability/bulk-senders/) for each destination.
 
 ## Common mistakes
 
-- Treating `p=none` as finished protection.
+- Expecting `p=none` to request blocking.
 - Enforcing before forgotten senders are aligned.
 - Reading pass rates without separating legitimate sources from abuse.
 
 ## Verification
 
-Inspect `Authentication-Results` for `dmarc=pass` and confirm the passing identifier aligns with `From`. Review aggregate reports across at least one normal sending cycle.
+Inspect `Authentication-Results` for `dmarc=pass` and confirm the passing identifier aligns with `From`. Compare direct delivery, an alias and a list that changes the subject. Confirm the report parser accepts RFC 9990 and legacy aggregate reports.

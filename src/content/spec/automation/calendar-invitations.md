@@ -4,8 +4,12 @@ category: automation
 summary: Calendar mail must include valid iCalendar data, stable event identifiers, correct methods, time zones, and updates that replace prior versions.
 status: recommended
 order: 1
+updated: "2026-12-13"
 relatedSlugs: [mime-multipart, machine-readable-actions]
 sources:
+  - title: "RFC 6047 — iCalendar message-based interoperability"
+    url: https://www.rfc-editor.org/rfc/rfc6047.html
+    publisher: IETF
   - title: RFC 5545 — Internet Calendaring and Scheduling Core Object Specification
     url: https://www.rfc-editor.org/rfc/rfc5545
     publisher: IETF
@@ -24,7 +28,7 @@ Clients use the machine-readable part to add, update, cancel, and respond to eve
 
 ## How to implement
 
-Use one stable `UID`, increment `SEQUENCE` for material updates, emit the correct `METHOD`, include unambiguous time zones, and pair the part with readable message alternatives.
+Use one stable `UID`, increment `SEQUENCE` for material updates, emit the correct `METHOD`, include unambiguous time zones, and pair the part with readable message alternatives. Match the `text/calendar` MIME `method` parameter to the calendar’s `METHOD` property, ignoring case.
 
 ## Common mistakes
 
@@ -34,4 +38,4 @@ Use one stable `UID`, increment `SEQUENCE` for material updates, emit the correc
 
 ## Verification
 
-Import the initial invitation, update, response, recurrence exception, and cancellation in multiple calendar clients. They must modify one event rather than create duplicates.
+Reject a test message that pairs `method=REQUEST` with `METHOD:CANCEL`. Import the initial invitation, update, response, recurrence exception, and cancellation in multiple calendar clients. They must modify one event rather than create duplicates.

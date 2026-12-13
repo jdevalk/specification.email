@@ -4,7 +4,8 @@ category: lifecycle
 summary: Retry transient SMTP failures with backoff, cap queue lifetime, and expire time-sensitive messages before delayed delivery becomes harmful.
 status: required
 order: 3
-relatedSlugs: [bounce-handling, message-id]
+updated: "2026-12-13"
+relatedSlugs: [bounce-handling, header-fields]
 sources:
   - title: RFC 5321 — Queuing strategies
     url: https://www.rfc-editor.org/rfc/rfc5321#section-4.5.4.1

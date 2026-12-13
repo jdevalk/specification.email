@@ -4,7 +4,8 @@ category: accessibility
 summary: Every informative image needs concise equivalent alt text, while decorative images need an empty alt attribute and no repeated meaning.
 status: required
 order: 2
-relatedSlugs: [semantic-structure, plain-text-alternative]
+updated: "2026-12-13"
+relatedSlugs: [semantic-structure, mime-multipart, image-blocking]
 sources:
   - title: WCAG 2.2 — Non-text Content
     url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html

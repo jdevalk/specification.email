@@ -4,8 +4,12 @@ category: authentication
 summary: Offer STARTTLS on every MX host with a certificate that matches its hostname and a current TLS configuration, so incoming mail can be encrypted.
 status: required
 order: 4
+updated: "2026-12-13"
 relatedSlugs: [mta-sts, dane-for-smtp, tls-reporting]
 sources:
+  - title: "RFC 10015 — Deprecating obsolete key exchange methods in TLS 1.2 and DTLS 1.2"
+    url: https://www.rfc-editor.org/rfc/rfc10015.html
+    publisher: IETF
   - title: RFC 3207 — SMTP Service Extension for Secure SMTP over TLS
     url: https://www.rfc-editor.org/rfc/rfc3207
     publisher: IETF
@@ -26,7 +30,7 @@ STARTTLS is the SMTP extension that upgrades a plaintext connection on port 25 t
 
 ## Why it matters
 
-Without it, every message to your domain crosses the internet in plaintext. Mailbox providers flag unencrypted delivery to users, and MTA-STS and DANE cannot work on a host that does not offer TLS.
+Without it, this SMTP connection cannot encrypt mail in transit. Mailbox providers flag unencrypted delivery to users, and MTA-STS and DANE cannot work on a host that does not offer TLS.
 
 ## How to implement
 
@@ -34,7 +38,9 @@ Advertise `STARTTLS` on every MX host, including backup MX hosts and any run by 
 
 Apply the same TLS parameters as for a website: TLS 1.2 and 1.3 only, no insecure renegotiation, no 0-RTT, extended master secret, a sound cipher order, and adequate certificate key and signature algorithms. [The Website Specification's HTTPS and TLS page](https://specification.website/spec/security/https-tls/) has the full checklist.
 
-Mail differs from the web in one respect. Delivery between servers is opportunistic: a sender that cannot negotiate TLS, or does not trust the certificate, falls back to plaintext, and there is no HSTS to stop it. [MTA-STS](/spec/authentication/mta-sts/) and [DANE](/spec/authentication/dane-for-smtp/) are what make TLS mandatory for your domain. STARTTLS is the prerequisite for both.
+For TLS 1.2, disable static finite-field Diffie-Hellman suites as required by RFC 10015. Prefer ephemeral key exchange.
+
+With opportunistic delivery, sender policy determines whether to continue after a certificate error, retry in plaintext or defer delivery. Senders enforcing [MTA-STS](/spec/authentication/mta-sts/) or an applicable [DANE](/spec/authentication/dane-for-smtp/) policy must withhold delivery if its TLS requirements fail.
 
 ### CAA for MX hosts
 
