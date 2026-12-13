@@ -16,6 +16,9 @@ sources:
   - title: "RFC 9991 — DMARC failure reporting"
     url: https://www.rfc-editor.org/rfc/rfc9991.html
     publisher: IETF
+  - title: "RFC 7489 §6.3 — How legacy receivers handle unknown tags"
+    url: https://www.rfc-editor.org/rfc/rfc7489.html#section-6.3
+    publisher: IETF
 ---
 
 ## What it is
@@ -28,7 +31,11 @@ Alignment makes authentication meaningful to recipients and gives domain owners 
 
 ## How to implement
 
-Publish a TXT record at `_dmarc.example.com` for the domain `example.com`. Start with `p=none` and an aggregate reporting address, for example `v=DMARC1; p=none; rua=mailto:dmarc@example.com`. Inventory legitimate senders and test subdomains. RFC 9989 uses a DNS tree walk for policy discovery. Compare inherited policies with what older receivers find using public suffix lists. The `pct` tag is obsolete; use test mode (`t=y`) for a gradual rollout instead. It asks receivers to apply one level below the published policy while you monitor reports.
+Publish a TXT record at `_dmarc.example.com` for the domain `example.com`. Start with `p=none` and an aggregate reporting address, for example `v=DMARC1; p=none; rua=mailto:dmarc@example.com`. Inventory legitimate senders and test subdomains. RFC 9989 uses a DNS tree walk for policy discovery. Compare inherited policies with what older receivers find using public suffix lists.
+
+The `pct` tag is obsolete. Test mode (`t=y`) asks receivers that support it to apply a policy one level below the published policy.
+
+**Older receivers may enforce the full policy immediately.** Receivers following RFC 7489 ignore unknown tags such as `t=y`. With `p=reject; t=y`, they may reject messages that fail DMARC during testing. Keep `p=none` until you are ready for receivers to enforce a stricter policy.
 
 For domains whose users may post to [mailing lists](/spec/authentication/forwarding/), RFC 9989 advises against `p=reject`. If considering it anyway, compare at least a month of aggregate reports at `p=none` with an equally long period at `p=quarantine`. Domains publishing `p=reject` must apply valid DKIM signatures. SPF alone is insufficient because forwarding can change the sending IP.
 
