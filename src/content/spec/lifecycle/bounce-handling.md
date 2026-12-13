@@ -4,8 +4,12 @@ category: lifecycle
 summary: Classify SMTP and delivery-status failures, stop permanent retries, back off temporary failures, and connect outcomes to the correct recipient.
 status: required
 order: 2
+updated: "2026-12-13"
 relatedSlugs: [list-hygiene, retry-expiry]
 sources:
+  - title: "High-volume sender requirements"
+    url: https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730
+    publisher: Microsoft
   - title: RFC 3463 — Enhanced Mail System Status Codes
     url: https://www.rfc-editor.org/rfc/rfc3463
     publisher: IETF
@@ -20,11 +24,13 @@ Bounces and delivery-status notifications describe failed or delayed recipients 
 
 ## Why it matters
 
-Permanent failures need suppression; temporary failures need bounded retry. Treating both alike either wastes capacity or drops recoverable mail.
+A permanent refusal stops retries of that delivery. The reason determines whether the address remains usable. Temporary failures need bounded retry. Treating both alike either wastes capacity or drops recoverable mail.
 
 ## How to implement
 
-Parse machine-readable status data, preserve the original recipient correlation, distinguish 4.x.x from 5.x.x outcomes, and apply policy by failure class rather than free-text wording.
+Parse machine-readable status data, preserve the original recipient correlation, distinguish 4.x.x from 5.x.x outcomes, and apply policy by failure class using structured codes.
+
+Suppress a confirmed nonexistent mailbox (`5.1.1`). A policy refusal (`5.7.1`) or sender authentication failure such as Outlook’s `5.7.515` calls for investigation of the sending path. Keep the address eligible after the issue is resolved.
 
 ## Common mistakes
 
@@ -34,4 +40,4 @@ Parse machine-readable status data, preserve the original recipient correlation,
 
 ## Verification
 
-Replay fixtures for user unknown, mailbox full, policy block, DNS failure, timeout, and delayed delivery. Each must follow the intended retry or suppression path.
+Replay fixtures for user unknown, mailbox full, policy block, DNS failure, timeout, and delayed delivery. Compare the suppression store after a `5.1.1` and a `5.7.1` in isolated tests. Only the unknown mailbox should be suppressed.

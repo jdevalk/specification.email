@@ -1,9 +1,10 @@
 ---
 title: SMTP MTA Strict Transport Security (MTA-STS)
 category: authentication
-summary: Publish an MTA-STS policy so sending servers require valid TLS to your MX hosts instead of silently falling back to plaintext.
+summary: Publish an MTA-STS policy and move to enforce mode so supporting senders require authenticated TLS to your MX hosts.
 status: recommended
 order: 5
+updated: "2026-12-13"
 relatedSlugs: [starttls, tls-reporting, dane-for-smtp]
 sources:
   - title: RFC 8461 — SMTP MTA Strict Transport Security (MTA-STS)
@@ -20,7 +21,7 @@ MTA-STS lets a receiving domain declare that its MX hosts support TLS with a val
 
 ## Why it matters
 
-Opportunistic STARTTLS can be stripped by anyone on the path, and the sender falls back to plaintext without telling anyone. An enforced policy makes senders refuse delivery to a host that cannot prove it is the real MX.
+Opportunistic STARTTLS can be stripped by anyone on the path, and the sender may fall back to plaintext without telling anyone. A valid policy in enforce mode makes supporting senders refuse delivery to a host that cannot prove it is the real MX.
 
 ## How to implement
 
@@ -35,4 +36,4 @@ Offer [STARTTLS](/spec/authentication/starttls/) on every MX host with a certifi
 
 ## Verification
 
-Fetch the policy over HTTPS, confirm every current MX matches an `mx` line, and check each MX presents a valid certificate after STARTTLS. Watch TLS reports for failures before and after switching to `enforce`.
+Fetch the policy over HTTPS, confirm every current MX matches an `mx` line, and check each MX presents a valid certificate after STARTTLS. In a test environment, present a certificate for the wrong host. Compare opportunistic delivery with a sender enforcing a cached policy. The latter must withhold delivery to that host. Watch TLS reports for failures before and after switching to `enforce`.

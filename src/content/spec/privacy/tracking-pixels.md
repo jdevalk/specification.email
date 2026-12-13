@@ -1,14 +1,21 @@
 ---
 title: Tracking pixels and remote images
 category: privacy
-summary: Treat open tracking as unreliable personal data collection, disclose it, minimise retention, and never make essential behavior depend on it.
+summary: Assess tracking permission separately from permission to send. Minimise collected data and keep essential behaviour independent of open tracking.
 status: recommended
 order: 1
+updated: "2026-12-13"
 relatedSlugs: [data-minimisation, consent-provenance]
 sources:
-  - title: Data protection explained — legitimate interests
-    url: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/legitimate-interests/
-    publisher: UK Information Commissioner's Office
+  - title: "Tracking pixels and PECR"
+    url: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/what-else-do-we-need-to-consider
+    publisher: ICO
+  - title: "Tracking pixels in email — questions and answers"
+    url: https://www.cnil.fr/fr/faq-recommandation-pixels-courriers-electroniques
+    publisher: CNIL
+  - title: "Mail privacy settings"
+    url: https://support.apple.com/en-ie/guide/mail/mlhlae4a4fe6/mac/1000
+    publisher: Apple
 ---
 
 ## What it is
@@ -21,7 +28,9 @@ The signal can expose timing, address, device, and network data, but proxies and
 
 ## How to implement
 
-Document the purpose and lawful basis, collect the least data possible, set short retention, provide appropriate controls, and measure outcomes such as completed actions instead of inferred opens.
+Check the rules for each recipient jurisdiction before embedding a tracking resource. In the UK, PECR covers pixels under its storage and access rules. In France, the CNIL describes a narrow exemption for managing delivery to inactive recipients. It does not cover ordinary campaign open statistics.
+
+Where prior consent is required, omit the pixel until consent is recorded and remove it from future sends after withdrawal. Document the purpose, minimise logged fields and set a retention limit. Measure completed actions where possible.
 
 ## Common mistakes
 
@@ -31,4 +40,4 @@ Document the purpose and lawful basis, collect the least data possible, set shor
 
 ## Verification
 
-Review the request URL, logged fields, retention jobs, privacy notice, and opt-out behavior. Confirm product logic works when images never load.
+Review the request URL, logged fields, retention jobs, privacy notice, and opt-out behavior. Inspect messages generated before consent, after consent and after withdrawal. Simulate blocked images and a background fetch without a reader. Neither should trigger a decision based on human attention.

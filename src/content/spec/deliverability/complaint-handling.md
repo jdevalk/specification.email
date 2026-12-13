@@ -4,8 +4,15 @@ category: deliverability
 summary: Subscribe to available feedback loops, connect complaints to recipients safely, suppress them promptly, and monitor complaint rates by message stream.
 status: required
 order: 3
+updated: "2026-12-13"
 relatedSlugs: [list-hygiene, one-click-unsubscribe]
 sources:
+  - title: "Email sender guidelines FAQ"
+    url: https://support.google.com/mail/answer/14229414
+    publisher: Google
+  - title: "Sender requirements FAQ"
+    url: https://senders.yahooinc.com/faqs/
+    publisher: Yahoo
   - title: RFC 6449 — Complaint Feedback Loop Operational Recommendations
     url: https://www.rfc-editor.org/rfc/rfc6449
     publisher: IETF
@@ -21,7 +28,7 @@ Mailing a complainer again ignores an explicit negative signal and increases the
 
 ## How to implement
 
-Register authenticated domains for feedback loops, map reports to internal recipients without leaking personal data, suppress immediately, and segment metrics by source, campaign, and acquisition path.
+Check [bulk sender requirements](/spec/deliverability/bulk-senders/) for provider-specific thresholds. Track aggregate spam rates even when a provider does not identify individual recipients. Register authenticated domains for available feedback loops. When a report identifies a subscriber, match it privately to the recipient and suppress further marketing from that stream immediately. Segment metrics by source, campaign and acquisition path.
 
 ## Common mistakes
 
@@ -31,4 +38,4 @@ Register authenticated domains for feedback loops, map reports to internal recip
 
 ## Verification
 
-Inject a synthetic complaint into the processing path and confirm the address cannot be queued again from any sending application.
+Inject a synthetic complaint into the processing path and confirm the address is excluded from the affected marketing stream across sending applications. Verify an aggregate report cannot suppress an individual recipient.

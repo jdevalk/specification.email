@@ -4,6 +4,7 @@ category: authentication
 summary: Publish a TLS-RPT record so sending servers report failed TLS connections to your mail servers, and read the reports.
 status: recommended
 order: 6
+updated: "2026-12-13"
 relatedSlugs: [mta-sts, dane-for-smtp]
 sources:
   - title: RFC 8460 — SMTP TLS Reporting
@@ -21,7 +22,7 @@ Without reports, a broken certificate, a downgrade attack, or a wrong MTA-STS or
 
 ## How to implement
 
-Publish `_smtp._tls.example.com TXT "v=TLSRPTv1; rua=mailto:tls-reports@example.com"` or an HTTPS endpoint. Route the JSON reports to a mailbox or service that parses them, and alert on failure counts rather than reading them by hand.
+Publish `_smtp._tls.example.com TXT "v=TLSRPTv1; rua=mailto:tls-reports@example.com"` or an HTTPS endpoint. For reports delivered by SMTP, require a valid DKIM signature from the reporting domain covering the entire body without the `l=` tag. Ignore reports that fail this check. Route the JSON reports to a mailbox or service that parses them, and alert on failure counts rather than reading them by hand.
 
 ## Common mistakes
 
@@ -31,4 +32,4 @@ Publish `_smtp._tls.example.com TXT "v=TLSRPTv1; rua=mailto:tls-reports@example.
 
 ## Verification
 
-Resolve the TXT record from public DNS, confirm the reporting address accepts mail, and check that reports from large mailbox providers arrive within a few days.
+Resolve the TXT record from public DNS, confirm the reporting address accepts mail, and check that reports from large mailbox providers arrive within a few days. Replay a signed report and an unsigned copy separately. Only the signed report should affect totals.

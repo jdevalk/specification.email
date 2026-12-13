@@ -30,7 +30,19 @@ for await (const file of walk(contentRoot)) {
   const category = data.category ?? rel.split("/")[0];
   const slug = data.slug ?? rel.split("/").pop().replace(/\.md$/, "");
   const canonical = `https://specification.email/spec/${category}/${slug}/`;
-  entries.push({ data, body, category, slug, canonical });
+  const citations = data.sources.map((source) => `- [${source.title}](${source.url})`);
+  const article = [body, "", "## Sources", "", ...citations].join("\n");
+  entries.push({ data, body: article, category, slug, canonical });
+}
+
+const slugs = new Set(entries.map(({ slug }) => slug));
+if (slugs.size !== entries.length) throw new Error("Topic slugs must be unique");
+for (const { data, body, category, slug, canonical } of entries) {
+  for (const related of data.relatedSlugs ?? []) {
+    if (related === slug || !slugs.has(related)) {
+      throw new Error(`Invalid related topic in ${category}/${slug}: ${related}`);
+    }
+  }
   const target = join(okfRoot, "spec", category, `${slug}.md`);
   await mkdir(dirname(target), { recursive: true });
   await writeFile(

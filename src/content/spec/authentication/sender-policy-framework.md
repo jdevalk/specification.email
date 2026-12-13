@@ -4,6 +4,7 @@ category: authentication
 summary: Publish one bounded SPF policy that authorizes legitimate envelope senders without exceeding DNS lookup limits or permitting the world.
 status: required
 order: 1
+updated: "2026-12-13"
 relatedSlugs: [dkim-signatures, dmarc-policy]
 sources:
   - title: RFC 7208 — Sender Policy Framework
@@ -21,7 +22,7 @@ Receivers use SPF as one authentication signal and as one path to DMARC alignmen
 
 ## How to implement
 
-Publish exactly one TXT policy per domain. Authorize only current senders, stay within the ten DNS-lookup limit, and finish with a deliberate `-all` or `~all` while rolling out.
+Publish exactly one TXT policy per domain. Authorize only current senders, limit evaluation to ten DNS-causing terms across nested `include` and `redirect` paths, and finish with a deliberate `-all` or `~all` while rolling out.
 
 ## Common mistakes
 
@@ -31,4 +32,4 @@ Publish exactly one TXT policy per domain. Authorize only current senders, stay 
 
 ## Verification
 
-Resolve the record from public DNS, count all recursive lookups, and inspect `Authentication-Results` on messages from every sending source.
+Resolve the record from public DNS, count evaluated DNS-causing terms, and inspect `Authentication-Results` on messages from every sending source. Test paths with ten and eleven DNS-causing terms. The latter must return `permerror`.
