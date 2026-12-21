@@ -26,6 +26,7 @@
     "functions:typecheck": "tsc --noEmit -p functions",
     "diagnostics:test": "node scripts/test-diagnostics.mjs",
     "test:webmcp": "node --test scripts/test-webmcp.mjs",
+    "test:csp": "node scripts/check-csp.mjs",
     "webmcp:schema": "node scripts/emit-webmcp-schema.mjs"
   },
   "dependencies": {
