@@ -4,7 +4,8 @@ import { z } from "zod";
 
 const sourceSchema = z.object({
   title: z.string(),
-  url: z.url(),
+  // https only: these render as links, and javascript: or data: URLs would run script.
+  url: z.url({ protocol: /^https$/ }),
   publisher: z.string().optional(),
 });
 
