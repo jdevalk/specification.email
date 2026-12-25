@@ -53,7 +53,13 @@ const graph = {
 };
 ---
 
-<BaseLayout title={title} description={summary} ogType="article" graph={graph}>
+<BaseLayout
+  title={title}
+  description={summary}
+  ogType="article"
+  graph={graph}
+  ogImage={{ path: `/og/spec/${category}/${slug}.jpg`, alt: `${title}: ${summary}` }}
+>
   <header class="page-head">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">

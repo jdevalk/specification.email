@@ -9,6 +9,7 @@ It follows the product architecture of [The Website Specification](https://speci
 Topic Markdown under `src/content/spec/` generates:
 
 - browsable HTML topic and category pages;
+- a social image per topic and category, built into `public/og/` and not committed;
 - an interactive checklist that saves progress in the browser, and a Markdown download;
 - per-topic Markdown alternates;
 - category sitemaps, schema graph, schema map, RSS, and `llms.txt`;
