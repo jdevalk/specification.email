@@ -1,0 +1,33 @@
+name: Report a problem with a page
+description: Something is wrong, outdated, unclear, or missing on an existing page.
+title: "[Fix] "
+body:
+  # The "Report a problem" link in src/layouts/SpecLayout.astro fills this field in
+  # by its id. Rename one and you must rename the other.
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      placeholder: "https://specification.email/spec/..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Quote the sentence if you can.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Suggested change
+      description: Optional.
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Optional. An RFC, W3C guidance, or provider documentation that supports the change.
