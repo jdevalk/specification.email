@@ -1,0 +1,41 @@
+---
+import { getCollection } from "astro:content";
+
+interface Props {
+  category: string;
+  slug: string;
+}
+const { category, slug } = Astro.props;
+
+// Matched on a link in the entry's body, not on `relatedSlugs`: that field also
+// ties site news (the checklist, MCP) to a topic whose text did not change.
+const path = `/spec/${category}/${slug}/`;
+const changes = (
+  await getCollection(
+    "changelog",
+    ({ data, body }) => !data.draft && (body ?? "").includes(path),
+  )
+)
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, 5);
+---
+
+{
+  changes.length > 0 && (
+    <section
+      class="topic-changes"
+      aria-labelledby="topic-changes-title"
+      data-pagefind-ignore
+    >
+      <h2 id="topic-changes-title">Changelog entries mentioning this topic</h2>
+      <ul>
+        {changes.map((change) => (
+          <li>
+            <time datetime={change.data.date}>{change.data.date}</time>
+            <a href={`/changelog/#${change.id}`}>{change.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
