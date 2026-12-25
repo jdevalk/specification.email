@@ -5,7 +5,7 @@ summary: Every informative image needs concise equivalent alt text, while decora
 status: required
 order: 2
 updated: "2026-12-13"
-relatedSlugs: [semantic-structure, mime-multipart, image-blocking]
+relatedSlugs: [semantic-structure, mime-multipart, image-blocking, motion-and-animation]
 sources:
   - title: WCAG 2.2 — Non-text Content
     url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
