@@ -81,6 +81,16 @@ const linkset = [
         type: "text/markdown",
         title: "The checklist as a Markdown task list",
       },
+      {
+        href: `${site.url}/export/v1/checklist.json`,
+        type: "application/json",
+        title: "Checklist data as JSON",
+      },
+      {
+        href: `${site.url}/export/v1/checklist.csv`,
+        type: "text/csv",
+        title: "Checklist data as CSV",
+      },
     ],
   },
   {

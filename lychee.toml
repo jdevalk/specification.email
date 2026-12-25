@@ -1,0 +1,7 @@
+# Space out requests to Google Help. Keep 429 responses as failures after retries.
+max_retries = 4
+retry_wait_time = 3
+
+[hosts."support.google.com"]
+concurrency = 1
+request_interval = "2s"
