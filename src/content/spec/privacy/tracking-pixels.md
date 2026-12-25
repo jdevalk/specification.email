@@ -4,8 +4,8 @@ category: privacy
 summary: Assess tracking permission separately from permission to send. Minimise collected data and keep essential behaviour independent of open tracking.
 status: recommended
 order: 1
-updated: "2026-12-13"
-relatedSlugs: [data-minimisation, consent-provenance]
+updated: "2026-12-25"
+relatedSlugs: [data-minimisation, consent-provenance, link-tracking]
 sources:
   - title: "Tracking pixels and PECR"
     url: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/what-else-do-we-need-to-consider
@@ -31,6 +31,8 @@ The signal can expose timing, address, device, and network data, but proxies and
 Check the rules for each recipient jurisdiction before embedding a tracking resource. In the UK, PECR covers pixels under its storage and access rules. In France, the CNIL describes a narrow exemption for managing delivery to inactive recipients. It does not cover ordinary campaign open statistics.
 
 Where prior consent is required, omit the pixel until consent is recorded and remove it from future sends after withdrawal. Document the purpose, minimise logged fields and set a retention limit. Measure completed actions where possible.
+
+The same questions apply to [links that identify the recipient](/spec/privacy/link-tracking/). Removing the pixel does not remove the tracking if every link still carries an identifier.
 
 ## Common mistakes
 
