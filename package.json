@@ -22,6 +22,7 @@
     "mcp:data": "npm run build:data --workspace mcp",
     "mcp:dev": "npm run dev --workspace mcp",
     "mcp:typecheck": "npm run typecheck --workspace mcp",
+    "mcp:test": "npm run test --workspace mcp",
     "mcp:dry-run": "npm run dry-run --workspace mcp",
     "functions:typecheck": "tsc --noEmit -p functions",
     "diagnostics:test": "node scripts/test-diagnostics.mjs",
