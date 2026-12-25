@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import StatusBadge from "~/components/StatusBadge.astro";
-import { categories } from "~/lib/site";
+import { categories, statusLabel } from "~/lib/site";
 const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -27,6 +27,52 @@ const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
     </div>
   </header>
   <div class="narrow section checklist-content">
+    {/* Needs script, so public/checklist.js reveals it. */}
+    <section
+      class="checklist-tools"
+      aria-label="Progress and filters"
+      data-checklist-tools
+      hidden
+    >
+      <div class="checklist-progress">
+        <p role="status" data-checklist-summary></p>
+        <progress aria-hidden="true" value="0" max="1" data-checklist-bar></progress>
+      </div>
+      <div class="checklist-controls">
+        <label>
+          Status
+          <select data-checklist-status autocomplete="off">
+            <option value="">All</option>
+            {
+              Object.entries(statusLabel).map(([value, label]) => (
+                <option value={value}>{label}</option>
+              ))
+            }
+          </select>
+        </label>
+        <label>
+          <input type="checkbox" autocomplete="off" data-checklist-hide-checked />
+          Hide checked topics
+        </label>
+        <button class="button" type="button" data-checklist-copy
+          >Copy unchecked topics</button
+        >
+        <button class="button" type="button" data-checklist-clear>Uncheck all</button>
+      </div>
+      <p class="checklist-note" role="status" data-checklist-message></p>
+      <div data-checklist-manual hidden>
+        <label for="checklist-markdown">Copying failed. Copy this text yourself:</label>
+        <textarea id="checklist-markdown" rows="8" readonly></textarea>
+      </div>
+      <p class="checklist-note" data-checklist-unsaved hidden>
+        Your browser is not letting this page save progress. It will be lost when you leave.
+      </p>
+      <p class="checklist-note" data-checklist-saved>
+        Progress is saved in this browser only. <a href="/privacy/#browser-storage"
+          >What is stored</a
+        >
+      </p>
+    </section>
     <nav class="checklist-jumps" aria-label="Checklist categories">
       {categories.map((category) => <a href={`#${category.slug}`}>{category.title}</a>)}
     </nav>
@@ -42,14 +88,18 @@ const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
                 const slug = topic.data.slug ?? topic.id.split("/").pop();
                 return (
                   <label class="check-item">
-                    <input type="checkbox" />
+                    <input
+                      type="checkbox"
+                      data-topic={slug}
+                      data-status={topic.data.status}
+                    />
                     <StatusBadge status={topic.data.status} />
                     <span class="check-copy">
                       <strong>
                         <a href={`/spec/${category.slug}/${slug}/`}>{topic.data.title}</a>
                       </strong>
                       <br />
-                      {topic.data.summary}
+                      <span data-summary>{topic.data.summary}</span>
                     </span>
                   </label>
                 );
@@ -59,6 +109,8 @@ const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
         );
       })
     }
+    <p data-checklist-empty hidden>No topics match these filters.</p>
   </div>
+  <script is:inline src="/checklist.js" defer></script>
   <script is:inline src="/print.js" defer></script>
 </BaseLayout>
