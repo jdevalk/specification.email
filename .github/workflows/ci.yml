@@ -24,6 +24,7 @@ jobs:
       - run: npm run build
       - run: npm run test:okf
       - run: npm run test:webmcp
+      - run: npm run test:markdown
       - run: npm run mcp:typecheck
       - run: npm run mcp:test
       - run: npm run mcp:dry-run
