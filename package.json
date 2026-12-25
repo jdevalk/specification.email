@@ -13,7 +13,6 @@
   ],
   "scripts": {
     "prebuild": "node scripts/generate-assets.mjs",
-    "postbuild": "npm run test:csp",
     "dev": "astro dev --port 31337 --host",
     "build": "astro build && pagefind --site dist && node scripts/build-knowledge.mjs",
     "preview": "astro preview --port 31337 --host",
@@ -28,6 +27,7 @@
     "diagnostics:test": "node scripts/test-diagnostics.mjs",
     "test:webmcp": "node --test scripts/test-webmcp.mjs",
     "test:csp": "node scripts/check-csp.mjs",
+    "postbuild": "npm run test:csp",
     "webmcp:schema": "node scripts/emit-webmcp-schema.mjs"
   },
   "dependencies": {
