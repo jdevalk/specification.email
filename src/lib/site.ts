@@ -29,3 +29,20 @@ export const statusLabel: Record<string, string> = {
   optional: "Optional",
   avoid: "Avoid",
 };
+
+export const consideredReasonLabel: Record<string, string> = {
+  "too-early": "Too early",
+  "out-of-scope": "Out of scope",
+  "too-narrow": "Too narrow",
+};
+
+// Shown as the intro under each group heading on /considered/.
+export const consideredReasonBlurb: Record<string, string> = {
+  "too-early":
+    "Promising, but adoption, client support, or standardisation is not yet strong enough for a recommendation.",
+  "out-of-scope": "Addresses a concern outside what this specification covers.",
+  "too-narrow":
+    "Depends on particular providers, or serves a specialised use rather than email in general.",
+};
+
+export const consideredReasonOrder = ["too-early", "out-of-scope", "too-narrow"] as const;

@@ -1,12 +1,25 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "~/layouts/BaseLayout.astro";
+import {
+  consideredReasonBlurb,
+  consideredReasonLabel,
+  consideredReasonOrder,
+} from "~/lib/site";
 const entries = (await getCollection("considered", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.localeCompare(a.data.date),
 );
 const rendered = await Promise.all(
   entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
 );
+// Grouped by reason rather than by date, so the page reads as a register of
+// decisions, not a timeline.
+const groups = consideredReasonOrder
+  .map((reason) => ({
+    reason,
+    items: rendered.filter(({ entry }) => entry.data.reason === reason),
+  }))
+  .filter((group) => group.items.length > 0);
 ---
 
 <BaseLayout
@@ -21,17 +34,38 @@ const rendered = await Promise.all(
       </p>
     </div>
   </header>
-  <div class="narrow section">
+  <div class="narrow section considered">
     {
-      rendered.map(({ entry, Content }) => (
-        <article class="prose">
-          <Content />
-          {entry.data.revisit && (
-            <p>
-              <strong>Revisit when:</strong> {entry.data.revisit}
-            </p>
-          )}
-        </article>
+      groups.map((group) => (
+        <section aria-labelledby={`reason-${group.reason}`}>
+          <h2 id={`reason-${group.reason}`}>{consideredReasonLabel[group.reason]}</h2>
+          <p class="section-intro">{consideredReasonBlurb[group.reason]}</p>
+          <ol class="timeline">
+            {group.items.map(({ entry, Content }) => (
+              <li id={entry.id}>
+                <time datetime={entry.data.date}>Decided {entry.data.date}</time>
+                <h3>{entry.data.title}</h3>
+                <div class="prose">
+                  <Content />
+                  {entry.data.revisit && (
+                    <p>
+                      <strong>Revisit when:</strong> {entry.data.revisit}
+                    </p>
+                  )}
+                  {entry.data.sources.map((source) => (
+                    <p>
+                      Source:{" "}
+                      <a href={source.url} rel="external">
+                        {source.title}
+                      </a>
+                      {source.publisher ? ` — ${source.publisher}` : ""}
+                    </p>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
       ))
     }
   </div>
