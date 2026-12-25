@@ -4,7 +4,7 @@ category: privacy
 summary: Keep verifiable evidence of how and when each recipient subscribed, what they expected, and which message purposes that choice covered.
 status: required
 order: 3
-relatedSlugs: [list-hygiene, one-click-unsubscribe]
+relatedSlugs: [list-hygiene, one-click-unsubscribe, sender-identification]
 sources:
   - title: GDPR Article 7 — Conditions for consent
     url: https://eur-lex.europa.eu/eli/reg/2016/679/art_7/oj
