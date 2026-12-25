@@ -22,6 +22,9 @@ const error = (id: RpcRequest["id"], code: number, message: string): RpcResponse
   error: { code, message },
 });
 
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
 function isRpc(value: unknown): value is RpcRequest {
   return (
     typeof value === "object" &&
@@ -117,18 +120,33 @@ function handleRpc(request: RpcRequest): RpcResponse | null {
 function a2a(request: RpcRequest): RpcResponse {
   if (request.method !== "message/send")
     return error(request.id, -32601, `Method not found: ${request.method}`);
-  const message = (request.params?.message ?? request.params) as
-    { contextId?: string; parts?: { kind?: string; text?: string }[] } | undefined;
-  const query = message?.parts
-    ?.filter((part) => part.kind === "text" && typeof part.text === "string")
+  const params: unknown = request.params;
+  const message: unknown =
+    isObject(params) && params.message !== undefined ? params.message : params;
+  const parts = isObject(message) ? message.parts : undefined;
+  if (!Array.isArray(parts) || !parts.length || !parts.every(isObject))
+    return error(
+      request.id,
+      -32602,
+      "Invalid params: message.parts must be a non-empty array of objects",
+    );
+  const query = parts
+    .filter(
+      (part): part is { kind: "text"; text: string } =>
+        part.kind === "text" && typeof part.text === "string",
+    )
     .map((part) => part.text)
     .join(" ")
     .trim();
+  const contextId =
+    isObject(message) && typeof message.contextId === "string"
+      ? message.contextId
+      : undefined;
   const search = callTool(manifest, "search", { query: query || "email", limit: 5 });
   return ok(request.id, {
     kind: "message",
     messageId: crypto.randomUUID(),
-    contextId: message?.contextId,
+    contextId,
     role: "agent",
     parts: [{ kind: "text", text: search.content[0].text }],
   });
@@ -175,7 +193,14 @@ export default {
         headers: jsonHeaders,
       });
     const responses = requests
-      .map((item) => (url.pathname === "/a2a/v1" ? a2a(item) : handleRpc(item)))
+      .map((item) => {
+        // One malformed request must not take down the whole response with a 500.
+        try {
+          return url.pathname === "/a2a/v1" ? a2a(item) : handleRpc(item);
+        } catch {
+          return item.id === undefined ? null : error(item.id, -32603, "Internal error");
+        }
+      })
       .filter((item): item is RpcResponse => item !== null);
     if (!responses.length) return new Response(null, { status: 202, headers: cors });
     return new Response(JSON.stringify(Array.isArray(payload) ? responses : responses[0]), {

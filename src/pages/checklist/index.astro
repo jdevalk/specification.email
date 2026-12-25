@@ -23,7 +23,7 @@ const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
         <a class="button" href="/checklist.json" download>Download JSON</a><button
           class="button"
           type="button"
-          onclick="window.print()">Print checklist</button
+          data-print>Print checklist</button
         >
       </div>
     </div>
@@ -62,4 +62,5 @@ const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
       })
     }
   </div>
+  <script is:inline src="/print.js" defer></script>
 </BaseLayout>
