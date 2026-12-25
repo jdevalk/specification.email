@@ -230,6 +230,8 @@ body:has(.checklist-head) .category-bar {
   display: block;
   max-width: 100%;
   overflow-x: auto;
+  /* `anywhere` lets columns shrink until words split; scroll instead. */
+  overflow-wrap: break-word;
 }
 .checklist-head > .container,
 .checklist-content {
