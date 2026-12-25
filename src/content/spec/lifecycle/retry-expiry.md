@@ -5,7 +5,7 @@ summary: Retry transient SMTP failures with backoff, cap queue lifetime, and exp
 status: required
 order: 3
 updated: "2026-12-13"
-relatedSlugs: [bounce-handling, header-fields]
+relatedSlugs: [bounce-handling, header-fields, verification-codes]
 sources:
   - title: RFC 5321 — Queuing strategies
     url: https://www.rfc-editor.org/rfc/rfc5321#section-4.5.4.1

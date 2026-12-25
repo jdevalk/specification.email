@@ -5,7 +5,7 @@ summary: Link text, visible domains, redirects, and destination context must agr
 status: required
 order: 2
 updated: "2026-12-13"
-relatedSlugs: [header-injection, data-minimisation]
+relatedSlugs: [header-injection, data-minimisation, verification-codes]
 sources:
   - title: "RFC 9110 — HTTP semantics and safe methods"
     url: https://www.rfc-editor.org/rfc/rfc9110.html
