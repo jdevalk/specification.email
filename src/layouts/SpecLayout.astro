@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import StatusBadge from "~/components/StatusBadge.astro";
+import TopicChanges from "~/components/TopicChanges.astro";
 import { categoryFor, site } from "~/lib/site";
 
 interface Props {
@@ -82,6 +83,7 @@ const graph = {
           }
         </ol>
       </section>
+      <TopicChanges category={category} slug={slug} />
     </article>
     <aside class="spec-meta" aria-label="Specification metadata">
       <StatusBadge status={status} />
