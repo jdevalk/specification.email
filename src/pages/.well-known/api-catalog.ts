@@ -5,6 +5,13 @@ export const GET: APIRoute = () =>
   new Response(
     JSON.stringify({
       linkset: [
+        {
+          anchor: `${site.url}/checklist/`,
+          alternate: [
+            { href: `${site.url}/export/v1/checklist.json`, type: "application/json" },
+            { href: `${site.url}/export/v1/checklist.csv`, type: "text/csv" },
+          ],
+        },
         { anchor: `${site.url}/schema/spec.json`, type: "https://schema.org/TechArticle" },
         { anchor: `${site.url}/schemamap.xml`, rel: "schemamap" },
         { anchor: `${site.url}/rss.xml`, type: "application/rss+xml" },
