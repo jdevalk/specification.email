@@ -27,6 +27,7 @@ npm run mcp:dev         # MCP Worker: http://localhost:31338
 npm run build
 npm run check
 npm run mcp:typecheck
+npm run mcp:test
 npm run mcp:dry-run
 ```
 

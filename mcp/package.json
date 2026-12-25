@@ -11,6 +11,8 @@
     "dev": "wrangler dev --port 31338",
     "predeploy": "npm run build:data",
     "deploy": "wrangler deploy",
+    "pretest": "npm run build:data",
+    "test": "node --experimental-strip-types --import ./ts-resolve-hook.mjs --test scripts/test-protocol.mjs",
     "pretypecheck": "npm run build:data",
     "typecheck": "tsc --noEmit",
     "predry-run": "npm run build:data",
