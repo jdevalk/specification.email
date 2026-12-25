@@ -30,6 +30,10 @@ npm run mcp:typecheck
 npm run mcp:dry-run
 ```
 
+## Markdown for agents
+
+Every topic has a Markdown copy at `/spec/<category>/<slug>.md`. A client that sends `Accept: text/markdown` to the normal URL gets the same file; `/` answers with `llms.txt` and `/checklist/` with `checklist.md`. `functions/_middleware.ts` does this, and `public/_routes.json` keeps Functions off every other path, so **a new Function needs its path added there**. Run `npm run test:markdown` after a build to test it.
+
 ## Analytics
 
 Plausible runs only on `specification.email`, so local development and preview deployments do not generate pageviews. The shared layout loads `/js/script.js` and sends events to `/api/event`, following [Plausible's proxy setup](https://plausible.io/docs/proxy/guides/cloudflare).

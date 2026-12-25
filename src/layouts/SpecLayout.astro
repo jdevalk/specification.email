@@ -52,7 +52,13 @@ const graph = {
 };
 ---
 
-<BaseLayout title={title} description={summary} ogType="article" graph={graph}>
+<BaseLayout
+  title={title}
+  description={summary}
+  ogType="article"
+  graph={graph}
+  markdownUrl={`/spec/${category}/${slug}.md`}
+>
   <header class="page-head">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
