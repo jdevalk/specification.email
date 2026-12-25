@@ -4,7 +4,7 @@ category: internationalisation
 summary: Declare the message language and mark bidirectional runs so pronunciation, punctuation, numerals, and reading order remain correct.
 status: required
 order: 2
-relatedSlugs: [utf-8-content, reading-order]
+relatedSlugs: [utf-8-content, reading-order, dates-times-and-amounts]
 sources:
   - title: WCAG 2.2 — Language of Page
     url: https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html
