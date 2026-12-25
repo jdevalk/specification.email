@@ -37,11 +37,8 @@ export const GET: APIRoute = ({ props }) => {
     "",
     topic.body,
   ].join("\n");
+  // The built site is static, so the canonical Link header lives in public/_headers.
   return new Response(markdown, {
-    headers: {
-      "Content-Type": "text/markdown; charset=utf-8",
-      "X-Robots-Tag": "noindex, follow",
-      Link: `<${canonical}>; rel="canonical"`,
-    },
+    headers: { "Content-Type": "text/markdown; charset=utf-8" },
   });
 };
