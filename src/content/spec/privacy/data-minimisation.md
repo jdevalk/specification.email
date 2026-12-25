@@ -4,7 +4,7 @@ category: privacy
 summary: Put only necessary personal data in message bodies, headers, links, logs, and provider metadata, with explicit retention for each copy.
 status: required
 order: 2
-relatedSlugs: [tracking-pixels, safe-links]
+relatedSlugs: [tracking-pixels, safe-links, subject-and-preview-text]
 sources:
   - title: GDPR Article 5 — Principles relating to processing
     url: https://eur-lex.europa.eu/eli/reg/2016/679/art_5/oj

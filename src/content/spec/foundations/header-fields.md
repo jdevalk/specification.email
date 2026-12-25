@@ -4,7 +4,7 @@ category: foundations
 summary: Each message needs a valid Date, From, and globally unique Message-ID, with recipient and subject fields that match its purpose.
 status: required
 order: 2
-relatedSlugs: [message-format, header-injection]
+relatedSlugs: [message-format, header-injection, subject-and-preview-text]
 sources:
   - title: RFC 5322 — Originator and destination fields
     url: https://www.rfc-editor.org/rfc/rfc5322#section-3.6
