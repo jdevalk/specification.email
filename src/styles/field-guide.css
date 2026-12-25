@@ -253,6 +253,64 @@ body:has(.checklist-head) .category-bar {
 .checklist-jumps a:hover {
   text-decoration: underline;
 }
+.checklist-content [hidden] {
+  display: none;
+}
+.checklist-tools {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+.checklist-tools p {
+  margin: 0;
+}
+.checklist-progress p {
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+.checklist-progress progress {
+  width: 100%;
+  height: 0.5rem;
+  margin-block: 0.75rem 1.25rem;
+  accent-color: var(--accent);
+}
+.checklist-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+.checklist-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+.checklist-controls input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--accent);
+}
+.checklist-controls .button {
+  padding: 0.7rem 1rem;
+}
+.checklist-tools select,
+.checklist-tools textarea {
+  padding: 0.5rem;
+  border: 1px solid var(--muted);
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+}
+.checklist-tools textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+.checklist-tools .checklist-note {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
 .check-group {
   margin-block: 2.5rem;
   scroll-margin-top: 10rem;
@@ -268,7 +326,8 @@ body:has(.checklist-head) .category-bar {
   gap: 1.25rem;
   line-height: 1.6;
 }
-.check-item:first-of-type {
+.check-item:first-of-type,
+.check-item:nth-child(1 of .check-item:not([hidden])) {
   border-top: 2px solid var(--ink);
 }
 .check-item:hover,
@@ -461,6 +520,9 @@ body:has(.checklist-head) .category-bar {
   .site-footer,
   .sibling-banner,
   .checklist-jumps,
+  .checklist-controls,
+  .checklist-note,
+  .checklist-tools progress,
   .actions {
     display: none;
   }
