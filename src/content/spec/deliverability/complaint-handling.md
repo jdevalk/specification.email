@@ -5,7 +5,7 @@ summary: Subscribe to available feedback loops, connect complaints to recipients
 status: required
 order: 3
 updated: "2026-12-13"
-relatedSlugs: [list-hygiene, one-click-unsubscribe]
+relatedSlugs: [list-hygiene, one-click-unsubscribe, role-mailboxes]
 sources:
   - title: "Email sender guidelines FAQ"
     url: https://support.google.com/mail/answer/14229414
