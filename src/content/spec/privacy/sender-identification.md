@@ -7,9 +7,9 @@ order: 4
 updated: "2026-12-25"
 relatedSlugs: [consent-provenance, header-fields, one-click-unsubscribe]
 sources:
-  - title: "CAN-SPAM Act: A Compliance Guide for Business"
-    url: https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business
-    publisher: Federal Trade Commission
+  - title: "15 U.S.C. § 7704 — Other protections for users of commercial electronic mail"
+    url: https://www.law.cornell.edu/uscode/text/15/7704
+    publisher: Legal Information Institute
   - title: "16 CFR § 316.2 — Definitions"
     url: https://www.law.cornell.edu/cfr/text/16/316.2
     publisher: Legal Information Institute
@@ -37,7 +37,7 @@ Sender identification is the part of the message that names the organisation res
 
 Several laws require this separately, and what they ask for differs:
 
-- **United States:** a valid physical postal address, and a clear statement that the message is an advertisement. The address can be a street address, a registered post office box or a registered private mailbox. Business-to-business mail is not exempt.
+- **United States:** a valid physical postal address. The message must also say clearly that it is an advertisement, unless the recipient agreed beforehand to receive it. The address can be a street address, a registered post office box or a registered private mailbox.
 - **Canada:** your identity, a current mailing address, and a phone number, email address or website. The details must stay valid for at least 60 days after sending.
 - **European Union:** direct marketing may not disguise or conceal who it is sent for, and must give a valid address for asking you to stop. The person on whose behalf a commercial message is sent must be clearly identifiable, and so must its commercial nature.
 - **United Kingdom:** the same ban on concealed identity, and a valid address for stop requests.
