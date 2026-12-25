@@ -52,6 +52,8 @@ const contents = [
 ];
 const categoryInfo = categoryFor(category);
 const canonical = `${site.url}/spec/${category}/${slug}/`;
+// Opens .github/ISSUE_TEMPLATE/spec-fix.yml with its "page" field filled in.
+const reportUrl = `${site.repo}/issues/new?${new URLSearchParams({ template: "spec-fix.yml", page: canonical })}`;
 const graph = {
   "@context": "https://schema.org",
   "@graph": [
@@ -168,20 +170,22 @@ const graph = {
         <div>
           <dt>For agents</dt><dd><a href={`/spec/${category}/${slug}.md`}>Markdown</a></dd>
         </div>
-        {
-          sourcePath && (
-            <div>
-              <>
-                <dt>Spot a problem?</dt>
-                <dd>
+        <div>
+          <dt>Spot a problem?</dt>
+          <dd>
+            {
+              sourcePath && (
+                <>
                   <a href={`${site.repo}/edit/main/${sourcePath}`} rel="external">
                     Edit this page on GitHub
                   </a>
-                </dd>
-              </>
-            </div>
-          )
-        }
+                  <br />
+                </>
+              )
+            }
+            <a href={reportUrl} rel="external">Report a problem on GitHub</a>
+          </dd>
+        </div>
       </dl>
       <nav class="topic-contents" aria-labelledby="contents-title">
         <h2 id="contents-title">On this page</h2>
