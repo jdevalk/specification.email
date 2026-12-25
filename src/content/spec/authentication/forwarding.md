@@ -5,7 +5,8 @@ summary: Check authentication after forwarding and list edits. Preserve valid si
 status: recommended
 order: 8
 updated: "2026-12-13"
-relatedSlugs: [dmarc-policy, dkim-signatures, sender-policy-framework]
+relatedSlugs:
+  [dmarc-policy, dkim-signatures, sender-policy-framework, authentication-results]
 sources:
   - title: "RFC 9989 — DMARC interoperability"
     url: https://www.rfc-editor.org/rfc/rfc9989.html
