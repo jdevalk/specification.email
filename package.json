@@ -26,6 +26,7 @@
     "functions:typecheck": "tsc --noEmit -p functions",
     "diagnostics:test": "node scripts/test-diagnostics.mjs",
     "test:webmcp": "node --test scripts/test-webmcp.mjs",
+    "test:markdown": "node --test scripts/test-markdown.mjs",
     "test:csp": "node scripts/check-csp.mjs",
     "postbuild": "npm run test:csp",
     "webmcp:schema": "node scripts/emit-webmcp-schema.mjs"
