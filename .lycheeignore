@@ -1,0 +1,3 @@
+# The ICO blocks automated requests with 403. Check this one example manually.
+# The primary source (PECR regulation 6) is checked on every run.
+^https://ico\.org\.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-storage-and-access-technologies/$
