@@ -17,6 +17,10 @@ npm run mcp:dev
 
 The Worker listens on <http://localhost:31338>. POST JSON-RPC 2.0 requests to `/mcp`. The A2A JSON-RPC endpoint is `/a2a/v1`.
 
+## Tests
+
+`npm run mcp:test` rebuilds the manifest and calls the Worker's request handler directly, without Wrangler or a network connection. CI runs it on every pull request.
+
 ## Deployment
 
 The custom domain `mcp.specification.email` is configured in `wrangler.jsonc`. The Cloudflare account ID is deliberately not tracked in this public repository; put it in a gitignored `mcp/.env` before the first deploy:
