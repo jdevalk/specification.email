@@ -302,6 +302,20 @@ body:has(.checklist-head) .category-bar {
 .timeline h2 {
   font-size: 1.5rem;
 }
+.considered h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+.considered h3 {
+  margin: 0.3rem 0 0.5rem;
+  font-size: 1.5rem;
+}
+.considered section + section {
+  margin-top: 4rem;
+}
+.considered .section-intro {
+  margin-block: 0.75rem 1.5rem;
+}
 .timeline time {
   color: var(--accent);
   font-size: 0.875rem;

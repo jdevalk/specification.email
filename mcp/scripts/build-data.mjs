@@ -73,6 +73,7 @@ changelog.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b
 const considered = [];
 for await (const file of walk(consideredRoot)) {
   const { data, body } = parse(await readFile(file, "utf8"));
+  const id = relative(consideredRoot, file).replace(/\\/g, "/").replace(/\.md$/, "");
   if (!data.draft)
     considered.push({
       title: data.title,
@@ -80,7 +81,7 @@ for await (const file of walk(consideredRoot)) {
       reason: data.reason,
       revisit: data.revisit ?? null,
       sources: data.sources ?? [],
-      url: `${site}/considered/`,
+      url: `${site}/considered/#${id}`,
       body,
     });
 }
