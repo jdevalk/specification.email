@@ -5,7 +5,14 @@ summary: Each message needs a valid Date, From, and globally unique Message-ID, 
 status: required
 order: 2
 updated: "2026-12-29"
-relatedSlugs: [message-format, header-injection, dkim-signatures, subject-and-preview-text]
+relatedSlugs:
+  [
+    message-format,
+    header-injection,
+    dkim-signatures,
+    subject-and-preview-text,
+    sender-identification,
+  ]
 sources:
   - title: RFC 5322 — Originator and destination fields
     url: https://www.rfc-editor.org/rfc/rfc5322#section-3.6
