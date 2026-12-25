@@ -11,8 +11,30 @@ interface Props {
   sources: { title: string; url: string; publisher?: string }[];
   updated?: string;
   slug: string;
+  headings?: { depth: number; slug: string; text: string }[];
+  related?: { title: string; href: string; status: string }[];
+  /** Repository path of the Markdown source, for the edit link. */
+  sourcePath?: string;
 }
-const { title, summary, status, category, sources, updated, slug } = Astro.props;
+const {
+  title,
+  summary,
+  status,
+  category,
+  sources,
+  updated,
+  slug,
+  headings = [],
+  related = [],
+  sourcePath,
+} = Astro.props;
+const contents = [
+  ...headings
+    .filter((heading) => heading.depth === 2)
+    .map((heading) => ({ id: heading.slug, text: heading.text })),
+  ...(related.length > 0 ? [{ id: "related-title", text: "Related topics" }] : []),
+  { id: "sources-title", text: "Sources" },
+];
 const categoryInfo = categoryFor(category);
 const canonical = `${site.url}/spec/${category}/${slug}/`;
 const graph = {
@@ -67,6 +89,25 @@ const graph = {
   <div class="container section spec-shell">
     <article class="prose" data-pagefind-body>
       <slot />
+      {
+        related.length > 0 && (
+          <section
+            class="related-topics"
+            aria-labelledby="related-title"
+            data-pagefind-ignore
+          >
+            <h2 id="related-title">Related topics</h2>
+            <ul>
+              {related.map((topic) => (
+                <li>
+                  <a href={topic.href}>{topic.title}</a>
+                  <StatusBadge status={topic.status} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
       <section class="sources" aria-labelledby="sources-title">
         <h2 id="sources-title">Sources</h2>
         <ol>
@@ -83,7 +124,7 @@ const graph = {
         </ol>
       </section>
     </article>
-    <aside class="spec-meta" aria-label="Specification metadata">
+    <aside class="spec-meta" aria-label="About this topic">
       <StatusBadge status={status} />
       <dl>
         <div>
@@ -104,7 +145,33 @@ const graph = {
         <div>
           <dt>For agents</dt><dd><a href={`/spec/${category}/${slug}.md`}>Markdown</a></dd>
         </div>
+        {
+          sourcePath && (
+            <div>
+              <>
+                <dt>Spot a problem?</dt>
+                <dd>
+                  <a href={`${site.repo}/edit/main/${sourcePath}`} rel="external">
+                    Edit this page on GitHub
+                  </a>
+                </dd>
+              </>
+            </div>
+          )
+        }
       </dl>
+      <nav class="topic-contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">On this page</h2>
+        <ul>
+          {
+            contents.map((entry) => (
+              <li>
+                <a href={`#${entry.id}`}>{entry.text}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
     </aside>
   </div>
 </BaseLayout>

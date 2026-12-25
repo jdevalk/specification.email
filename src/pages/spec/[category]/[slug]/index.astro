@@ -4,13 +4,30 @@ import SpecLayout from "~/layouts/SpecLayout.astro";
 
 export async function getStaticPaths() {
   const topics = await getCollection("spec", ({ data }) => !data.draft);
+  const slugOf = (topic: (typeof topics)[number]) =>
+    topic.data.slug ?? topic.id.split("/").pop()!;
+  // Slugs are unique across categories (build-knowledge.mjs enforces it), so a
+  // related slug resolves to its own category, not the linking page's.
+  const bySlug = new Map(topics.map((topic) => [slugOf(topic), topic]));
   return topics.map((topic) => {
-    const slug = topic.data.slug ?? topic.id.split("/").pop()!;
-    return { params: { category: topic.data.category, slug }, props: { topic, slug } };
+    const slug = slugOf(topic);
+    const related = topic.data.relatedSlugs.map((relatedSlug) => {
+      const target = bySlug.get(relatedSlug);
+      if (!target) throw new Error(`Invalid related topic in ${topic.id}: ${relatedSlug}`);
+      return {
+        title: target.data.title,
+        status: target.data.status,
+        href: `/spec/${target.data.category}/${relatedSlug}/`,
+      };
+    });
+    return {
+      params: { category: topic.data.category, slug },
+      props: { topic, slug, related },
+    };
   });
 }
-const { topic, slug } = Astro.props;
-const { Content } = await render(topic);
+const { topic, slug, related } = Astro.props;
+const { Content, headings } = await render(topic);
 ---
 
 <SpecLayout
@@ -21,6 +38,9 @@ const { Content } = await render(topic);
   sources={topic.data.sources}
   updated={topic.data.updated}
   slug={slug}
+  headings={headings}
+  related={related}
+  sourcePath={topic.filePath}
 >
   <Content />
 </SpecLayout>
