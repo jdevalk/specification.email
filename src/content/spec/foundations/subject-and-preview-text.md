@@ -10,9 +10,9 @@ sources:
   - title: "Email sender guidelines"
     url: https://support.google.com/mail/answer/81126
     publisher: Google
-  - title: "CAN-SPAM Act: A Compliance Guide for Business"
-    url: https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business
-    publisher: Federal Trade Commission
+  - title: "15 U.S.C. § 7704 — Other protections for users of commercial electronic mail"
+    url: https://www.law.cornell.edu/uscode/text/15/7704
+    publisher: Legal Information Institute
   - title: "WCAG 2.2 — Page Titled"
     url: https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html
     publisher: W3C
@@ -31,7 +31,7 @@ The subject is the `Subject` header field. The preview is text the client shows 
 
 People decide whether to open, ignore or report a message from its sender, subject and preview. A preview reading “View in browser” or a logo’s alt text wastes one of the three.
 
-A misleading subject can also break the law or a provider’s rules. In the United States, the subject of a commercial message must accurately reflect its content. Google tells senders not to start a subject with `Re:` or `Fwd:` unless the message is a reply or a forward.
+A misleading subject can also break the law or a provider’s rules. In the United States, the subject of a commercial message must not be likely to mislead the reader about a material fact in it. Google tells senders not to start a subject with `Re:` or `Fwd:` unless the message is a reply or a forward.
 
 ## How to implement
 
