@@ -5,7 +5,7 @@ summary: Confirm subscriptions, suppress invalid addresses and complaints, and s
 status: required
 order: 2
 updated: "2026-12-13"
-relatedSlugs: [bounce-handling, complaint-handling]
+relatedSlugs: [bounce-handling, complaint-handling, address-verification]
 sources:
   - title: "Email subscription guidelines"
     url: https://support.google.com/mail/answer/15263077
