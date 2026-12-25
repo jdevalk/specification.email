@@ -1,4 +1,5 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { renderOgCard } from "./og-card.mjs";
@@ -26,26 +27,62 @@ await Promise.all([
 ]);
 
 // ---- Homepage social card, matching the purple field-guide identity ----
-let topicCount = 0;
-const categorySlugs = new Set();
+const topics = [];
 for await (const path of glob("src/content/spec/**/*.md", {
   cwd: fileURLToPath(new URL("..", import.meta.url)),
 })) {
   const content = await readFile(new URL(`../${path}`, import.meta.url), "utf8");
   const frontmatter = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (frontmatter && !parse(frontmatter[1]).draft) {
-    topicCount++;
-    categorySlugs.add(path.split("/").at(-2));
-  }
+  if (!frontmatter) continue;
+  const data = parse(frontmatter[1]);
+  if (data.draft) continue;
+  const file = path.split(/[\\/]/).pop();
+  topics.push({ ...data, slug: data.slug ?? file.replace(/\.md$/, "") });
 }
+const areaCount = new Set(topics.map(({ category }) => category)).size;
+const saveJpeg = async (card, path) => {
+  const target = fileURLToPath(new URL(`../public/${path}`, import.meta.url));
+  await mkdir(dirname(target), { recursive: true });
+  await sharp(card).jpeg({ quality: 92, chromaSubsampling: "4:4:4" }).toFile(target);
+};
 const card = await renderOgCard({
   site: "email",
   home: true,
   summary:
     "A field guide to email that arrives, works for everyone, and earns its place in the inbox.",
-  footnote: `${topicCount} topics · ${categorySlugs.size} areas`,
+  footnote: `${topics.length} topics · ${areaCount} areas`,
 });
-await sharp(card)
-  .jpeg({ quality: 92, chromaSubsampling: "4:4:4" })
-  .toFile(fileURLToPath(new URL("../public/og-default.jpg", import.meta.url)));
-console.log("✓ generated favicon, app icons, and 1200×675 social card");
+await saveJpeg(card, "og-default.jpg");
+
+// ---- One card per category and topic. Built every time, never committed. ----
+await rm(new URL("../public/og/", import.meta.url), { recursive: true, force: true });
+const categories = JSON.parse(
+  await readFile(new URL("../src/data/categories.json", import.meta.url), "utf8"),
+);
+for (const category of categories) {
+  const items = topics.filter((topic) => topic.category === category.slug);
+  await saveJpeg(
+    await renderOgCard({
+      site: "email",
+      title: category.title,
+      summary: category.summary,
+      footnote: `${items.length} topics`,
+    }),
+    `og/spec/${category.slug}.jpg`,
+  );
+  for (const topic of items) {
+    await saveJpeg(
+      await renderOgCard({
+        site: "email",
+        title: topic.title,
+        summary: topic.summary,
+        label: category.title,
+        footnote: topic.status[0].toUpperCase() + topic.status.slice(1),
+      }),
+      `og/spec/${category.slug}/${topic.slug}.jpg`,
+    );
+  }
+}
+console.log(
+  `✓ generated favicon, app icons, and 1200×675 social cards: home, ${categories.length} categories, ${topics.length} topics`,
+);
