@@ -44,7 +44,7 @@
     "prettier": "^3.6.2",
     "prettier-plugin-astro": "^0.14.1",
     "sharp": "^0.35.3",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "webmcp-types": "^0.1.10",
     "wrangler": "^4.151.0"
   },
