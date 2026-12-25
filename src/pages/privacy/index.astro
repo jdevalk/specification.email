@@ -1,0 +1,137 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import { site } from "~/lib/site";
+
+// When code changes what the site collects, sends, or stores, change this page and
+// this date in the same pull request.
+const updated = "2026-12-25";
+---
+
+<BaseLayout
+  title="Privacy: what this site collects"
+  description="What specification.email records about a visit, where that data goes, and what the site stores in your browser. No accounts, no cookies, no ads."
+>
+  <header class="page-head">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">Home</a> / Privacy</nav>
+      <h1>Privacy</h1><p class="lede">
+        No accounts, no cookies, no advertising. The site counts page views and records
+        errors. This page lists what is sent, where it goes, and what stays in your browser.
+      </p>
+    </div>
+  </header>
+  <article class="narrow section prose">
+    <p>Last updated <time datetime={updated}>{updated}</time>.</p>
+
+    <h2 id="analytics">Visitor statistics</h2>
+    <p>
+      We use <a href="https://plausible.io/" rel="external">Plausible</a> to see which pages are
+      read. Its script is served from this site, and your browser sends the data to{" "}
+      <code>/api/event</code> here. That endpoint forwards it to Plausible together with your
+      IP address and your browser's User-Agent. It removes cookies and keeps no copy.
+    </p>
+    <p>Plausible receives:</p>
+    <ul>
+      <li>the full address of the page, including any query string or fragment;</li>
+      <li>the page that linked you here, if your browser passes it on;</li>
+      <li>how far you scrolled and how long the page was in view;</li>
+      <li>clicks on links to other sites, and on downloads such as PDF or CSV files.</li>
+    </ul>
+    <p>
+      Plausible says it uses the IP address and User-Agent to derive a rough location, the
+      browser, and an identifier that changes daily, and that it stores neither of them. It
+      also says it drops query strings, apart from campaign and referral parameters. See <a
+        href="https://plausible.io/data-policy"
+        rel="external">Plausible's data policy</a
+      >.
+    </p>
+
+    <h2 id="diagnostics">Errors and page speed</h2>
+    <p>
+      When a script on a page fails, your browser sends an error report. One page load in
+      ten also sends timing measurements. Both go to <code>/api/diagnostics</code> on this site,
+      which forwards them to a <a href="https://glitchtip.com/" rel="external">GlitchTip</a> server
+      used by this project. Your IP address and User-Agent are not passed on.
+    </p>
+    <p>A report can contain:</p>
+    <ul>
+      <li>the error message and where in the code it happened, or the timings;</li>
+      <li>the page address, and the addresses of files the page loaded;</li>
+      <li>
+        recent clicks, navigation, and browser console messages, for errors. A click is
+        recorded as the page element you clicked, not as text you typed;
+      </li>
+      <li>your browser's language and time zone;</li>
+      <li>
+        connection type, device memory, and number of processor cores, for timings, where
+        the browser reveals them.
+      </li>
+    </ul>
+    <p>
+      Query strings and fragments are cut from addresses before the report leaves your
+      browser, and again at the endpoint. Cookies, request headers, and request bodies are
+      not included.
+    </p>
+    <p>
+      To stop abuse, the endpoint counts reports per visitor. It stores a keyed hash of your
+      IP address combined with the current minute, never the address itself. The entry
+      expires within two minutes and is deleted when the next report after that arrives.
+    </p>
+
+    <h2 id="browser-storage">What is stored in your browser</h2>
+    <p>
+      The site sets no cookies. It keeps the following in your browser's local storage,
+      which stays on your device and is not sent to us:
+    </p>
+    <ul>
+      <li>
+        <code>theme</code>: <code>light</code> or <code>dark</code>, written only when you
+        use the theme switch.
+      </li>
+    </ul>
+    <p>Clearing site data in your browser removes it.</p>
+
+    <h2 id="search">Search</h2>
+    <p>
+      Search runs in your browser on an index downloaded from this site. What you type in
+      the search box is not sent to us. A search opened from a link such as{" "}
+      <code>/search/?q=dkim</code> has its query in the page address, so the visitor statistics
+      above include it.
+    </p>
+
+    <h2 id="mcp">MCP and A2A</h2>
+    <p>
+      The <a href="/mcp/">MCP server</a> only reads: it answers from a copy of the specification
+      and our code saves nothing you send. It runs on Cloudflare Workers with <a
+        href="https://developers.cloudflare.com/workers/observability/logs/workers-logs/"
+        rel="external">Workers Logs</a
+      > turned on, so Cloudflare logs details of each request for us. Our code does not write
+      queries or answers to that log.
+    </p>
+
+    <h2 id="hosting">Hosting and other services</h2>
+    <p>
+      Cloudflare hosts the site and the MCP server, and handles your IP address and request
+      details to deliver them. See <a
+        href="https://www.cloudflare.com/privacypolicy/"
+        rel="external">Cloudflare's privacy policy</a
+      >. Pages load no fonts, scripts, or images from other companies' servers.
+    </p>
+    <p>
+      Issues and pull requests are public and live on <a href={site.repo} rel="external"
+        >GitHub</a
+      >, under GitHub's own privacy terms.
+    </p>
+
+    <h2 id="contact">Who runs this site</h2>
+    <p>
+      The site is maintained by <a href={site.author.url} rel="external"
+        >{site.author.name}</a
+      >. The <a href="/about/#contact">About page</a> says how to get in touch. Changes to this
+      page are public in the <a
+        href={`${site.repo}/commits/main/src/pages/privacy/index.astro`}
+        rel="external">repository history</a
+      >.
+    </p>
+  </article>
+</BaseLayout>

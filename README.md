@@ -57,6 +57,10 @@ Configuration lives in the Cloudflare Pages project, not in this repository:
 
 Run `npm run functions:typecheck` and `npm run diagnostics:test` (end-to-end against a mock upstream; takes about three minutes) after changing the tunnel.
 
+## Privacy page
+
+`src/pages/privacy/index.astro` describes what the site collects, forwards, and stores in the browser. Update it, and its date, in the same pull request as any change to analytics, diagnostics, logging, or browser storage.
+
 ## MCP tools
 
 The stateless, read-only Worker exposes `search`, `list_topics`, `get_topic`, `get_checklist`, `get_categories`, and `get_changes`, plus an `audit_email` prompt. Its production endpoint is configured as `https://mcp.specification.email/mcp`.

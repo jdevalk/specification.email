@@ -24,7 +24,7 @@ export default defineConfig({
       },
     }),
   ],
-  server: { port: 31337, host: true },
+  server: { port: 31337 },
   markdown: {
     shikiConfig: {
       themes: { light: "github-light-default", dark: "github-dark-default" },

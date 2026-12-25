@@ -1,14 +1,36 @@
 // Run after building: exercise the actual Function.toString()-emitted bundle.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import vm from "node:vm";
 
-const bundle = readFileSync(new URL("../dist/webmcp.js", import.meta.url), "utf8");
+const bundleBytes = readFileSync(new URL("../dist/webmcp.js", import.meta.url));
+const bundle = bundleBytes.toString("utf8");
 const manifest = JSON.parse(
   readFileSync(new URL("../dist/webmcp-manifest.json", import.meta.url), "utf8"),
 );
 const response = () => ({ ok: true, json: async () => manifest });
+
+test("built pages pin and version the exact WebMCP bundle bytes", () => {
+  const digest = createHash("sha384").update(bundleBytes).digest("base64");
+  const expectedVersion = digest.slice(0, 12).replace(/[+/]/g, "_");
+  for (const page of ["index.html", "spec/authentication/dkim-signatures/index.html"]) {
+    const html = readFileSync(new URL(`../dist/${page}`, import.meta.url), "utf8");
+    const guard = html.match(/<script\b[^>]*\sdata-webmcp-src="[^"]+"[^>]*>/)?.[0];
+    assert.ok(guard, `${page} should include the WebMCP loader`);
+    assert.equal(
+      guard.match(/\sdata-webmcp-src="([^"]+)"/)?.[1],
+      `/webmcp.js?v=${expectedVersion}`,
+      `${page} should use a URL version derived from the bundle digest`,
+    );
+    assert.equal(
+      guard.match(/\sdata-webmcp-sri="([^"]+)"/)?.[1],
+      `sha384-${digest}`,
+      `${page} should pin the emitted bundle's exact integrity hash`,
+    );
+  }
+});
 
 async function loadTools(fetch) {
   const tools = {};
