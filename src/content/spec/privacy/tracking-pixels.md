@@ -7,8 +7,8 @@ order: 1
 updated: "2026-12-13"
 relatedSlugs: [data-minimisation, consent-provenance]
 sources:
-  - title: "Tracking pixels and PECR"
-    url: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/what-else-do-we-need-to-consider
+  - title: "What are storage and access technologies?"
+    url: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-storage-and-access-technologies/
     publisher: ICO
   - title: "Tracking pixels in email — questions and answers"
     url: https://www.cnil.fr/fr/faq-recommandation-pixels-courriers-electroniques
