@@ -4,8 +4,8 @@ category: deliverability
 summary: Confirm subscriptions, suppress invalid addresses and complaints, and set a clear inactivity policy for campaigns.
 status: required
 order: 2
-updated: "2026-12-13"
-relatedSlugs: [bounce-handling, complaint-handling]
+updated: "2026-12-25"
+relatedSlugs: [bounce-handling, complaint-handling, one-click-unsubscribe]
 sources:
   - title: "Email subscription guidelines"
     url: https://support.google.com/mail/answer/15263077
@@ -16,6 +16,15 @@ sources:
   - title: Gmail email sender guidelines
     url: https://support.google.com/mail/answer/81126
     publisher: Google
+  - title: "RFC 6449 §4.3.1 — Unsubscription or suppression"
+    url: https://www.rfc-editor.org/rfc/rfc6449.html#section-4.3.1
+    publisher: IETF
+  - title: "M3AAWG Sender Best Common Practices, version 4.0"
+    url: https://www.m3aawg.org/sites/default/files/doc_files/m3aawg-sender-best-common-practices-aug-27-2026.pdf
+    publisher: M3AAWG
+  - title: "Postmaster information for iCloud Mail"
+    url: https://support.apple.com/en-us/102322
+    publisher: Apple
 ---
 
 ## What it is
@@ -28,14 +37,37 @@ Repeated sends to invalid or unwilling recipients create complaints and negative
 
 ## How to implement
 
-Record consent and confirm subscriptions. Suppress complaints and confirmed invalid mailboxes immediately. Classify [bounce reasons](/spec/lifecycle/bounce-handling/) before removing an address. Define an inactivity period using signals beyond opens, which image proxies can distort. Check [bulk sender requirements](/spec/deliverability/bulk-senders/) for list identity and confirmation rules.
+Record consent and confirm subscriptions. Suppress complaints and confirmed invalid mailboxes immediately. Classify [bounce reasons](/spec/lifecycle/bounce-handling/) before removing an address.
+
+### Match each event to a scope
+
+One "do not send" flag is not enough. It either blocks receipts for people who only left a newsletter, or lets campaigns through after a complaint. Store the reason and the scope with each entry:
+
+| Event                                                      | Stop                                                                             | Still allowed                                       |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Mailbox confirmed not to exist                             | All mail to the address                                                          | Nothing, until the person confirms an address again |
+| Spam complaint                                             | At least the stream it came from, preferably all marketing and subscription mail | Mail the person needs, such as receipts             |
+| Unsubscribe from a named list                              | That list                                                                        | Other lists they chose, and transactional mail      |
+| Unsubscribe with no list choice                            | All marketing and subscription mail                                              | Transactional mail                                  |
+| Temporary failure, or a refusal caused by your own sending | Nothing permanent. Retry or fix the cause                                        | All mail, once resolved                             |
+
+Transactional mail means messages the person's own action calls for, such as password resets and receipts. Decide what happens when someone reports one of those as spam. RFC 6449 leaves this to judgement and suggests telling the person through another channel, for example in their account.
+
+### Keep one list
+
+Check a single suppression store before every send, from every tool. Record the address, reason, scope, date and source. Load it into a new provider before the first campaign goes out. An import or a purchase must not clear an entry. Only the person can, by subscribing again.
+
+### Retire inactive subscribers
+
+Define an inactivity period using signals beyond opens, which image proxies can distort. When it ends, ask once whether they want to stay and stop if they do not answer. Check [bulk sender requirements](/spec/deliverability/bulk-senders/) for list identity and confirmation rules.
 
 ## Common mistakes
 
 - Buying or scraping addresses.
+- Applying a newsletter unsubscribe to password resets, or treating a complaint as applying to one campaign only.
 - Re-importing suppressed recipients from another system.
 - Retrying permanent failures as though they were temporary.
 
 ## Verification
 
-Trace sample recipients from acquisition through suppression. Confirm every send path applies the same central suppression data before queueing.
+Trace sample recipients from acquisition through suppression. Confirm every send path applies the same central suppression data before queueing. For each row of the table, create a test address, trigger the event, then send one campaign and one receipt and compare the result.
