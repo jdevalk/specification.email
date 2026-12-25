@@ -5,7 +5,7 @@ summary: Offer STARTTLS on every MX host with a certificate that matches its hos
 status: required
 order: 4
 updated: "2026-12-13"
-relatedSlugs: [mta-sts, dane-for-smtp, tls-reporting]
+relatedSlugs: [mta-sts, dane-for-smtp, tls-reporting, submission-tls]
 sources:
   - title: "RFC 10015 — Deprecating obsolete key exchange methods in TLS 1.2 and DTLS 1.2"
     url: https://www.rfc-editor.org/rfc/rfc10015.html
