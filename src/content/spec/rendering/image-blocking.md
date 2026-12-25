@@ -5,7 +5,7 @@ summary: Keep the message and its primary action usable when remote images or ba
 status: required
 order: 5
 updated: "2026-12-13"
-relatedSlugs: [image-alt-text, mime-multipart, inline-css]
+relatedSlugs: [image-alt-text, mime-multipart, inline-css, motion-and-animation]
 sources:
   - title: "Automatic picture downloads in classic Outlook"
     url: https://support.microsoft.com/en-us/outlook/block-or-unblock-automatic-picture-downloads-in-classic-outlook-email-messages
