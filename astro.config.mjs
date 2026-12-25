@@ -14,14 +14,6 @@ export default defineConfig({
       validateImageAlt: true,
       validateMetadataLength: true,
       validateInternalLinks: true,
-      llmsTxt: {
-        title: "The Email Specification",
-        siteUrl: SITE,
-        summary:
-          "A platform-agnostic specification of what reliable, accessible, secure email does.",
-        autoSectionName: "Specification pages",
-        filter: (url) => !new URL(url).pathname.startsWith("/404"),
-      },
     }),
   ],
   server: { port: 31337, host: true },
