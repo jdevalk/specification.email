@@ -5,14 +5,16 @@ interface Props {
   title: string;
   summary: string;
   status: string;
+  /** Heading level of the title; use h3 when the list sits under its own h2. */
+  heading?: "h2" | "h3";
 }
-const { href, title, summary, status } = Astro.props;
+const { href, title, summary, status, heading: Heading = "h2" } = Astro.props;
 ---
 
 <a class="topic-row" href={href}>
   <StatusBadge status={status} />
   <span class="topic-row__text">
-    <h2>{title}</h2>
+    <Heading>{title}</Heading>
     <p>{summary}</p>
   </span>
   <span class="topic-row__arrow" aria-hidden="true">→</span>
