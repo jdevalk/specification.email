@@ -18,7 +18,9 @@ const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
         Check the delivered message, not only the template. Headers, authentication results,
         links, rendering, and lifecycle behavior all count.
       </p><div class="actions">
-        <a class="button" href="/checklist.md">Download Markdown</a><button
+        <a class="button" href="/checklist.md">Download Markdown</a>
+        <a class="button" href="/checklist.csv" download>Download CSV</a>
+        <a class="button" href="/checklist.json" download>Download JSON</a><button
           class="button"
           type="button"
           onclick="window.print()">Print checklist</button

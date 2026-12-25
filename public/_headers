@@ -9,6 +9,15 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=3600
 
+/checklist.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/checklist.csv
+  Content-Type: text/csv; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
