@@ -4,7 +4,7 @@ import BaseLayout from "~/layouts/BaseLayout.astro";
 import StatusBadge from "~/components/StatusBadge.astro";
 import { categories } from "~/lib/site";
 const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order,
+  (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
 );
 ---
 
@@ -12,6 +12,20 @@ const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
   title="Email quality and compliance checklist"
   description="Audit a delivered email and its sending domain against sourced requirements for authentication, accessibility, security, privacy, and rendering."
 >
+  <Fragment slot="head">
+    <link
+      rel="alternate"
+      type="application/json"
+      title="Checklist data as JSON"
+      href="/export/v1/checklist.json"
+    />
+    <link
+      rel="alternate"
+      type="text/csv"
+      title="Checklist data as CSV"
+      href="/export/v1/checklist.csv"
+    />
+  </Fragment>
   <header class="page-head checklist-head">
     <div class="container">
       <h1>Audit an email, end to end</h1><p class="lede">
@@ -19,8 +33,8 @@ const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
         links, rendering, and lifecycle behavior all count.
       </p><div class="actions">
         <a class="button" href="/checklist.md">Download Markdown</a>
-        <a class="button" href="/checklist.csv" download>Download CSV</a>
-        <a class="button" href="/checklist.json" download>Download JSON</a><button
+        <a class="button" href="/export/v1/checklist.csv" download>Download CSV</a>
+        <a class="button" href="/export/v1/checklist.json" download>Download JSON</a><button
           class="button"
           type="button"
           data-print>Print checklist</button

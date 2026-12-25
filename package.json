@@ -14,7 +14,7 @@
   "scripts": {
     "prebuild": "node scripts/generate-assets.mjs",
     "dev": "astro dev --port 31337",
-    "build": "astro build && pagefind --site dist && node scripts/build-knowledge.mjs",
+    "build": "astro build && pagefind --site dist && node scripts/build-knowledge.mjs && node scripts/check-export.mjs",
     "preview": "astro preview --port 31337",
     "check": "astro check",
     "format": "prettier --write .",
