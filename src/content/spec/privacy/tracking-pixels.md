@@ -4,11 +4,14 @@ category: privacy
 summary: Assess tracking permission separately from permission to send. Minimise collected data and keep essential behaviour independent of open tracking.
 status: recommended
 order: 1
-updated: "2026-12-13"
+updated: "2026-12-25"
 relatedSlugs: [data-minimisation, consent-provenance]
 sources:
-  - title: "Tracking pixels and PECR"
-    url: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/what-else-do-we-need-to-consider
+  - title: "Privacy and Electronic Communications Regulations 2003, regulation 6"
+    url: https://www.legislation.gov.uk/uksi/2003/2426/regulation/6
+    publisher: The National Archives
+  - title: "What are storage and access technologies?"
+    url: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-storage-and-access-technologies/
     publisher: ICO
   - title: "Tracking pixels in email — questions and answers"
     url: https://www.cnil.fr/fr/faq-recommandation-pixels-courriers-electroniques

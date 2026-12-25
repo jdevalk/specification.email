@@ -1,13 +1,13 @@
 @font-face {
   font-family: "Field Archivo";
-  src: url("/fonts/archivo-regular.ttf") format("truetype");
+  src: url("/fonts/archivo-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Field Archivo";
-  src: url("/fonts/archivo-extrabold.ttf") format("truetype");
+  src: url("/fonts/archivo-extrabold.woff2") format("woff2");
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -230,6 +230,27 @@ body:has(.checklist-head) .category-bar {
   display: block;
   max-width: 100%;
   overflow-x: auto;
+  /* `anywhere` lets columns shrink until words split; scroll instead. */
+  overflow-wrap: break-word;
+}
+.topic-changes {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.topic-changes h2 {
+  margin-top: 0;
+}
+.topic-changes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.topic-changes li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  padding-block: 0.4rem;
 }
 .checklist-head > .container,
 .checklist-content {

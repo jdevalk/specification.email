@@ -13,9 +13,9 @@
   ],
   "scripts": {
     "prebuild": "node scripts/generate-assets.mjs",
-    "dev": "astro dev --port 31337 --host",
+    "dev": "astro dev --port 31337",
     "build": "astro build && pagefind --site dist && node scripts/build-knowledge.mjs",
-    "preview": "astro preview --port 31337 --host",
+    "preview": "astro preview --port 31337",
     "check": "astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -45,7 +45,12 @@
     "prettier-plugin-astro": "^0.14.1",
     "sharp": "^0.35.3",
     "typescript": "^6.0.3",
-    "wrangler": "^4.151.0",
-    "webmcp-types": "^0.1.10"
+    "webmcp-types": "^0.1.10",
+    "wrangler": "^4.151.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   }
 }
