@@ -5,7 +5,7 @@ summary: Calendar mail must include valid iCalendar data, stable event identifie
 status: recommended
 order: 1
 updated: "2026-12-13"
-relatedSlugs: [mime-multipart, machine-readable-actions]
+relatedSlugs: [mime-multipart, machine-readable-actions, dates-times-and-amounts]
 sources:
   - title: "RFC 6047 — iCalendar message-based interoperability"
     url: https://www.rfc-editor.org/rfc/rfc6047.html
