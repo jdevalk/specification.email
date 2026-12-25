@@ -5,7 +5,7 @@ summary: Provide signed one-click headers and a visible body link for bulk subsc
 status: required
 order: 1
 updated: "2026-12-13"
-relatedSlugs: [bulk-senders, consent-provenance]
+relatedSlugs: [bulk-senders, consent-provenance, message-size]
 sources:
   - title: "Email sender guidelines"
     url: https://support.google.com/mail/answer/81126

@@ -4,7 +4,7 @@ category: rendering
 summary: Inline critical presentation, keep selectors simple, and design fallbacks for clients that remove style blocks or ignore unsupported properties.
 status: recommended
 order: 2
-relatedSlugs: [table-layout, responsive-layout]
+relatedSlugs: [table-layout, responsive-layout, message-size]
 sources:
   - title: CSS support in email clients
     url: https://www.caniemail.com/features/
