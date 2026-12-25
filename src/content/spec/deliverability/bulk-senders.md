@@ -5,7 +5,8 @@ summary: Check volume, authentication, complaints and unsubscribe behavior for e
 status: required
 order: 4
 updated: "2026-12-13"
-relatedSlugs: [complaint-handling, one-click-unsubscribe, list-hygiene, dmarc-policy]
+relatedSlugs:
+  [complaint-handling, one-click-unsubscribe, list-hygiene, dmarc-policy, stream-separation]
 sources:
   - title: "Email sender guidelines"
     url: https://support.google.com/mail/answer/81126
