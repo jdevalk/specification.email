@@ -18,6 +18,10 @@ const topics = (
 <BaseLayout
   title={`${info.title} email requirements`}
   description={`${info.summary} Browse ${topics.length} sourced, testable requirements in The Email Specification.`}
+  ogImage={{
+    path: `/og/spec/${category}.jpg`,
+    alt: `${info.title}: ${info.summary}`,
+  }}
 >
   <header class="page-head">
     <div class="container">

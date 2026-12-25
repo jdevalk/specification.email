@@ -5,4 +5,5 @@ dist/
 .DS_Store
 *.log
 mcp/src/data.json
+public/og/
 .env
