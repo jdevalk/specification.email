@@ -124,12 +124,16 @@ function a2a(request: RpcRequest): RpcResponse {
   const message: unknown =
     isObject(params) && params.message !== undefined ? params.message : params;
   const parts = isObject(message) ? message.parts : undefined;
-  if (!Array.isArray(parts))
-    return error(request.id, -32602, "Invalid params: message.parts must be an array");
+  if (!Array.isArray(parts) || !parts.length || !parts.every(isObject))
+    return error(
+      request.id,
+      -32602,
+      "Invalid params: message.parts must be a non-empty array of objects",
+    );
   const query = parts
     .filter(
       (part): part is { kind: "text"; text: string } =>
-        isObject(part) && part.kind === "text" && typeof part.text === "string",
+        part.kind === "text" && typeof part.text === "string",
     )
     .map((part) => part.text)
     .join(" ")
