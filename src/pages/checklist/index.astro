@@ -90,7 +90,7 @@ const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
                   <label class="check-item">
                     <input
                       type="checkbox"
-                      data-topic={`${category.slug}/${slug}`}
+                      data-topic={slug}
                       data-status={topic.data.status}
                     />
                     <StatusBadge status={topic.data.status} />
@@ -99,7 +99,7 @@ const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
                         <a href={`/spec/${category.slug}/${slug}/`}>{topic.data.title}</a>
                       </strong>
                       <br />
-                      {topic.data.summary}
+                      <span data-summary>{topic.data.summary}</span>
                     </span>
                   </label>
                 );

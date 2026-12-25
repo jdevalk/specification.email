@@ -2,7 +2,7 @@
 // is still a complete list with working checkboxes.
 //
 // Checked topics are saved in localStorage under "checklist", as an array of
-// "category/slug" ids. Nothing is sent anywhere. If you change what is stored,
+// topic slugs. Nothing is sent anywhere. If you change what is stored,
 // update src/pages/privacy/index.astro too.
 (function () {
   const STORAGE_KEY = "checklist";
@@ -30,7 +30,11 @@
       id: box.dataset.topic,
       status: box.dataset.status,
       title: link.textContent.trim(),
-      url: link.href,
+      url: new URL(
+        link.getAttribute("href"),
+        document.querySelector('link[rel="canonical"]').href,
+      ).href,
+      summary: element.querySelector("[data-summary]").textContent.trim(),
     };
   });
 
@@ -96,19 +100,33 @@
     bar.value = checked;
   }
 
+  // Same format and escaping as src/pages/checklist.md.ts.
+  function escapeTitle(text) {
+    return text.replace(/[\\[\]<>]/g, "\\$&");
+  }
+
+  function escapeProse(text) {
+    return text.replace(/[<>]/g, "\\$&");
+  }
+
   function openAsMarkdown() {
-    const lines = [];
+    const lines = ["# The Email Specification — open items", ""];
     for (const group of groups) {
       const open = inScope().filter(
         (item) => !item.box.checked && group.contains(item.element),
       );
       if (!open.length) continue;
       lines.push(`## ${group.querySelector("h2").textContent.trim()}`, "");
-      for (const item of open)
-        lines.push(`- [ ] [${item.title}](${item.url}) (${item.status})`);
+      for (const item of open) {
+        const label = item.status.charAt(0).toUpperCase() + item.status.slice(1);
+        lines.push(
+          `- [ ] [${escapeTitle(item.title)}](${item.url}) — ${label}`,
+          `  ${escapeProse(item.summary)}`,
+        );
+      }
       lines.push("");
     }
-    return lines.join("\n");
+    return lines.length === 2 ? "" : lines.join("\n");
   }
 
   // Clear first, so repeating an action is announced again.
