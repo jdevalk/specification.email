@@ -26,6 +26,7 @@
     "mcp:dry-run": "npm run dry-run --workspace mcp",
     "functions:typecheck": "tsc --noEmit -p functions",
     "diagnostics:test": "node scripts/test-diagnostics.mjs",
+    "test:okf": "node --test scripts/test-okf.mjs",
     "test:webmcp": "node --test scripts/test-webmcp.mjs",
     "test:csp": "node scripts/check-csp.mjs",
     "postbuild": "npm run test:csp",
