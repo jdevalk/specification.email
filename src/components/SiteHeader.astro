@@ -25,26 +25,26 @@ const primary = [
             rx="2.5"
             fill="none"
             stroke="currentColor"
-            stroke-width="2.5"></rect>
+            stroke-width="2.5"
+          ></rect>
           <path
             d="m7 10 9 7 9-7"
             fill="none"
             stroke="currentColor"
             stroke-width="2.5"
             stroke-linecap="round"
-            stroke-linejoin="round"></path>
+            stroke-linejoin="round"
+          ></path>
         </svg>
       </span>
       <span>{site.shortName}</span>
     </a>
     <nav class="nav" aria-label="Main navigation">
-      {
-        primary.map((item) => (
-          <a class="nav-primary" href={item.href}>
-            {item.label}
-          </a>
-        ))
-      }
+      {primary.map((item) => (
+        <a class="nav-primary" href={item.href}>
+          {item.label}
+        </a>
+      ))}
       <a
         class="search-link"
         href="/search/"
@@ -62,10 +62,14 @@ const primary = [
           stroke-width="2.25"
           stroke-linecap="round"
           stroke-linejoin="round"
-          ><circle cx="11" cy="11" r="7"></circle><path d="m21 21-3.5-3.5"></path></svg
         >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m21 21-3.5-3.5"></path>
+        </svg>
         <span class="search-label">Search</span>
-        <kbd class="search-kbd" data-search-kbd hidden>⌘K</kbd>
+        <kbd class="search-kbd" data-search-kbd hidden>
+          ⌘K
+        </kbd>
       </a>
       <ThemeToggle />
       <details class="mobile-menu">
@@ -79,8 +83,10 @@ const primary = [
             fill="none"
             stroke="currentColor"
             stroke-width="2"
-            stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg
+            stroke-linecap="round"
           >
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
           <svg
             class="mobile-menu__icon-close"
             aria-hidden="true"
@@ -90,35 +96,35 @@ const primary = [
             fill="none"
             stroke="currentColor"
             stroke-width="2"
-            stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg
+            stroke-linecap="round"
           >
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
         </summary>
         <div class="mobile-menu__panel">
           <ul class="mobile-menu__primary">
-            {
-              primary.map((item) => (
-                <li>
-                  <a href={item.href}>{item.label}</a>
-                </li>
-              ))
-            }
+            {primary.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
           </ul>
-          <p class="mobile-menu__label" id="mobile-categories">Categories</p>
+          <p class="mobile-menu__label" id="mobile-categories">
+            Categories
+          </p>
           <ul class="mobile-menu__categories" aria-labelledby="mobile-categories">
-            {
-              categories.map((c) => (
-                <li>
-                  <a
-                    href={`/spec/${c.slug}/`}
-                    aria-current={
-                      pathname.startsWith(`/spec/${c.slug}/`) ? "page" : undefined
-                    }
-                  >
-                    {c.title}
-                  </a>
-                </li>
-              ))
-            }
+            {categories.map((c) => (
+              <li>
+                <a
+                  href={`/spec/${c.slug}/`}
+                  aria-current={
+                    pathname.startsWith(`/spec/${c.slug}/`) ? "page" : undefined
+                  }
+                >
+                  {c.title}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </details>
@@ -126,18 +132,16 @@ const primary = [
   </div>
   <nav class="category-bar" aria-label="Categories">
     <ul class="container">
-      {
-        categories.map((c) => (
-          <li>
-            <a
-              href={`/spec/${c.slug}/`}
-              aria-current={pathname.startsWith(`/spec/${c.slug}/`) ? "page" : undefined}
-            >
-              {c.title}
-            </a>
-          </li>
-        ))
-      }
+      {categories.map((c) => (
+        <li>
+          <a
+            href={`/spec/${c.slug}/`}
+            aria-current={pathname.startsWith(`/spec/${c.slug}/`) ? "page" : undefined}
+          >
+            {c.title}
+          </a>
+        </li>
+      ))}
     </ul>
   </nav>
 </header>

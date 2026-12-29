@@ -21,7 +21,8 @@ const groups = categories
 >
   <header class="page-head">
     <div class="container">
-      <h1>Everything a good email does</h1><p class="lede">
+      <h1>Everything a good email does</h1>
+      <p class="lede">
         Requirements are grouped by the part of the email system they affect. Each topic is
         testable and links to its source standard.
       </p>
@@ -29,34 +30,30 @@ const groups = categories
   </header>
   <div class="container section topic-index">
     <nav class="checklist-jumps" aria-label="Categories on this page">
-      {
-        groups.map(({ category, items }) => (
-          <a href={`#${category.slug}`}>
-            {category.title} ({items.length})
-          </a>
-        ))
-      }
+      {groups.map(({ category, items }) => (
+        <a href={`#${category.slug}`}>
+          {category.title} ({items.length})
+        </a>
+      ))}
     </nav>
-    {
-      groups.map(({ category, items }) => (
-        <section class="topic-group" aria-labelledby={category.slug}>
-          <h2 id={category.slug}>
-            <a href={`/spec/${category.slug}/`}>{category.title}</a>
-          </h2>
-          <p class="section-intro">{category.summary}</p>
-          <div class="topic-list">
-            {items.map((topic) => (
-              <TopicRow
-                href={`/spec/${category.slug}/${topic.data.slug ?? topic.id.split("/").pop()}/`}
-                title={topic.data.title}
-                summary={topic.data.summary}
-                status={topic.data.status}
-                heading="h3"
-              />
-            ))}
-          </div>
-        </section>
-      ))
-    }
+    {groups.map(({ category, items }) => (
+      <section class="topic-group" aria-labelledby={category.slug}>
+        <h2 id={category.slug}>
+          <a href={`/spec/${category.slug}/`}>{category.title}</a>
+        </h2>
+        <p class="section-intro">{category.summary}</p>
+        <div class="topic-list">
+          {items.map((topic) => (
+            <TopicRow
+              href={`/spec/${category.slug}/${topic.data.slug ?? topic.id.split("/").pop()}/`}
+              title={topic.data.title}
+              summary={topic.data.summary}
+              status={topic.data.status}
+              heading="h3"
+            />
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
 </BaseLayout>

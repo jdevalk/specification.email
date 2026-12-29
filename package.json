@@ -47,7 +47,7 @@
     "pagefind": "^1.6.0",
     "png-to-ico": "^3.0.2",
     "prettier": "^3.10.3",
-    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "webmcp-types": "^0.2.1",

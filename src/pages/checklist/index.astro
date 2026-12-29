@@ -29,17 +29,24 @@ const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
   </Fragment>
   <header class="page-head checklist-head">
     <div class="container">
-      <h1>Audit an email, end to end</h1><p class="lede">
+      <h1>Audit an email, end to end</h1>
+      <p class="lede">
         Check the delivered message, not only the template. Headers, authentication results,
         links, rendering, and lifecycle behavior all count.
-      </p><div class="actions">
-        <a class="button" href="/checklist.md">Download Markdown</a>
-        <a class="button" href="/export/v1/checklist.csv" download>Download CSV</a>
-        <a class="button" href="/export/v1/checklist.json" download>Download JSON</a><button
-          class="button"
-          type="button"
-          data-print>Print checklist</button
-        >
+      </p>
+      <div class="actions">
+        <a class="button" href="/checklist.md">
+          Download Markdown
+        </a>
+        <a class="button" href="/export/v1/checklist.csv" download>
+          Download CSV
+        </a>
+        <a class="button" href="/export/v1/checklist.json" download>
+          Download JSON
+        </a>
+        <button class="button" type="button" data-print>
+          Print checklist
+        </button>
       </div>
     </div>
   </header>
@@ -60,21 +67,21 @@ const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
           Status
           <select data-checklist-status autocomplete="off">
             <option value="">All</option>
-            {
-              Object.entries(statusLabel).map(([value, label]) => (
-                <option value={value}>{label}</option>
-              ))
-            }
+            {Object.entries(statusLabel).map(([value, label]) => (
+              <option value={value}>{label}</option>
+            ))}
           </select>
         </label>
         <label>
           <input type="checkbox" autocomplete="off" data-checklist-hide-checked />
           Hide checked topics
         </label>
-        <button class="button" type="button" data-checklist-copy
-          >Copy unchecked topics</button
-        >
-        <button class="button" type="button" data-checklist-clear>Uncheck all</button>
+        <button class="button" type="button" data-checklist-copy>
+          Copy unchecked topics
+        </button>
+        <button class="button" type="button" data-checklist-clear>
+          Uncheck all
+        </button>
       </div>
       <p class="checklist-note" role="status" data-checklist-message></p>
       <div data-checklist-manual hidden>
@@ -85,48 +92,49 @@ const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
         Your browser is not letting this page save progress. It will be lost when you leave.
       </p>
       <p class="checklist-note" data-checklist-saved>
-        Progress is saved in this browser only. <a href="/privacy/#browser-storage"
-          >What is stored</a
-        >
+        Progress is saved in this browser only.{" "}
+        <a href="/privacy/#browser-storage">What is stored</a>
       </p>
     </section>
     <nav class="checklist-jumps" aria-label="Checklist categories">
-      {categories.map((category) => <a href={`#${category.slug}`}>{category.title}</a>)}
+      {categories.map((category) => (
+        <a href={`#${category.slug}`}>{category.title}</a>
+      ))}
     </nav>
-    {
-      categories.map((category) => {
-        const items = topics.filter((topic) => topic.data.category === category.slug);
-        return (
-          items.length > 0 && (
-            <section class="check-group" id={category.slug}>
-              <h2>{category.title}</h2>
-              <p class="section-intro">{category.summary}</p>
-              {items.map((topic) => {
-                const slug = topic.data.slug ?? topic.id.split("/").pop();
-                return (
-                  <label class="check-item">
-                    <input
-                      type="checkbox"
-                      data-topic={slug}
-                      data-status={topic.data.status}
-                    />
-                    <StatusBadge status={topic.data.status} />
-                    <span class="check-copy">
-                      <strong>
-                        <a href={`/spec/${category.slug}/${slug}/`}>{topic.data.title}</a>
-                      </strong>
-                      <br />
-                      <span data-summary>{topic.data.summary}</span>
-                    </span>
-                  </label>
-                );
-              })}
-            </section>
-          )
-        );
-      })
-    }
-    <p data-checklist-empty hidden>No topics match these filters.</p>
+    {categories.map((category) => {
+      const items = topics.filter((topic) => topic.data.category === category.slug);
+      return (
+        items.length > 0 && (
+          <section class="check-group" id={category.slug}>
+            <h2>{category.title}</h2>
+            <p class="section-intro">{category.summary}</p>
+            {items.map((topic) => {
+              const slug = topic.data.slug ?? topic.id.split("/").pop();
+              return (
+                <label class="check-item">
+                  <input
+                    type="checkbox"
+                    data-topic={slug}
+                    data-status={topic.data.status}
+                  />
+                  <StatusBadge status={topic.data.status} />
+                  <span class="check-copy">
+                    <strong>
+                      <a href={`/spec/${category.slug}/${slug}/`}>{topic.data.title}</a>
+                    </strong>
+                    <br />
+                    <span data-summary>{topic.data.summary}</span>
+                  </span>
+                </label>
+              );
+            })}
+          </section>
+        )
+      );
+    })}
+    <p data-checklist-empty hidden>
+      No topics match these filters.
+    </p>
   </div>
   <script is:inline src="/checklist.js" defer></script>
   <script is:inline src="/print.js" defer></script>
