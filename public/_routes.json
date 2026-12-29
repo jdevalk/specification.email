@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/checklist/",
+    "/spec/*",
+    "/api/*",
+    "/js/script.js"
+  ],
+  "exclude": [
+    "/spec/*.md"
+  ]
+}

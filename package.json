@@ -30,6 +30,7 @@
     "test:webmcp": "node --test scripts/test-webmcp.mjs",
     "test:csp": "node scripts/check-csp.mjs",
     "postbuild": "npm run test:csp",
+    "test:markdown": "node --test scripts/test-markdown.mjs",
     "webmcp:schema": "node scripts/emit-webmcp-schema.mjs"
   },
   "dependencies": {
