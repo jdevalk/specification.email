@@ -2,9 +2,9 @@
 title: Sender identity and contact details
 category: privacy
 summary: In every commercial message, say who sent it, on whose behalf, and how to reach them, in text the reader can see.
-status: required
+status: recommended
 order: 4
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [consent-provenance, header-fields, one-click-unsubscribe]
 sources:
   - title: "15 U.S.C. § 7704 — Other protections for users of commercial electronic mail"
@@ -40,7 +40,7 @@ Several laws require this separately, and what they ask for differs:
 - **United States:** a valid physical postal address. The message must also say clearly that it is an advertisement, unless the recipient agreed beforehand to receive it. The address can be a street address, a registered post office box or a registered private mailbox.
 - **Canada:** your identity, a current mailing address, and a phone number, email address or website. The details must stay valid for at least 60 days after sending.
 - **European Union:** direct marketing may not disguise or conceal who it is sent for, and must give a valid address for asking you to stop. The person on whose behalf a commercial message is sent must be clearly identifiable, and so must its commercial nature.
-- **United Kingdom:** the same ban on concealed identity, and a valid address for stop requests.
+- **United Kingdom:** the same ban on concealed identity, and a valid address for stop requests. Regulation 23(c) of the Privacy and Electronic Communications Regulations also makes the message subject to regulation 7 of the Electronic Commerce Regulations 2002, which requires the sender’s name, geographic address and contact details, and that a commercial message is clearly identifiable as such.
 
 A postal address is therefore explicit in the American and Canadian rules but not in the EU and UK rules above. Company law in a given country may still require one.
 
@@ -50,10 +50,11 @@ Put a short block of live text in every commercial message:
 
 - the legal or registered name, next to the brand the reader knows;
 - if you send for someone else, who they are and who you are;
+- a clear statement that the message is advertising, unless the reader agreed beforehand to receive it;
 - a postal address;
 - a monitored email address, phone number or contact page.
 
-Including all four covers the rules listed above without a separate template for each country. Check the rules for every country you send to.
+Including all five covers the rules listed above without a separate template for each country. One caution: a phone number or contact page may not count as the valid address for stop requests that EU and UK rules require, so give an address the reader can actually send that request to. Check the rules for every country you send to.
 
 Make sure the block, the `From` name and the `From` domain describe the same organisation. Put it in the plain-text part too. Store the details in one place so that an office move updates every template, and keep old contact routes working for messages already delivered.
 
