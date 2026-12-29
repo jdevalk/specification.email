@@ -1,6 +1,6 @@
 ---
 title: ARC status corrected for forwarders
-date: "2026-12-25"
+date: "2026-12-29"
 type: changed
 relatedSlugs: [forwarding, dkim-signatures]
 ---

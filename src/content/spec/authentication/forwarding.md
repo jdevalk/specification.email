@@ -4,7 +4,7 @@ category: authentication
 summary: Check authentication after forwarding and list edits. Preserve valid signatures and assess the trustworthiness of any ARC chain.
 status: recommended
 order: 8
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [dmarc-policy, dkim-signatures, sender-policy-framework]
 sources:
   - title: "RFC 9989 — DMARC interoperability"
