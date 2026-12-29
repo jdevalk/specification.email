@@ -1,6 +1,6 @@
 ---
 title: What each suppression event should stop
-date: "2026-12-25"
+date: "2026-12-29"
 type: changed
 relatedSlugs: [list-hygiene, bounce-handling, complaint-handling, one-click-unsubscribe]
 ---

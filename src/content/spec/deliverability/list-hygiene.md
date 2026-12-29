@@ -4,7 +4,7 @@ category: deliverability
 summary: Confirm subscriptions, suppress invalid addresses and complaints, and set a clear inactivity policy for campaigns.
 status: required
 order: 2
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [bounce-handling, complaint-handling, one-click-unsubscribe]
 sources:
   - title: "Email subscription guidelines"
@@ -46,20 +46,22 @@ One "do not send" flag is not enough. It either blocks receipts for people who o
 | Event                                                      | Stop                                                                             | Still allowed                                       |
 | ---------------------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------- |
 | Mailbox confirmed not to exist                             | All mail to the address                                                          | Nothing, until the person confirms an address again |
-| Spam complaint                                             | At least the stream it came from, preferably all marketing and subscription mail | Mail the person needs, such as receipts             |
+| Spam complaint                                             | All marketing and subscription mail from that sender or brand; scope it per brand, not across every sender on a platform | Mail the person needs, such as receipts             |
 | Unsubscribe from a named list                              | That list                                                                        | Other lists they chose, and transactional mail      |
 | Unsubscribe with no list choice                            | All marketing and subscription mail                                              | Transactional mail                                  |
-| Temporary failure, or a refusal caused by your own sending | Nothing permanent. Retry or fix the cause                                        | All mail, once resolved                             |
+| Temporary failure, or a refusal caused by your own sending | Nothing permanent at first. Retry or fix the cause; remove the address after consistent bounces over at least two weeks | All mail, once resolved                             |
 
 Transactional mail means messages the person's own action calls for, such as password resets and receipts. Decide what happens when someone reports one of those as spam. RFC 6449 leaves this to judgement and suggests telling the person through another channel, for example in their account.
 
 ### Keep one list
 
-Check a single suppression store before every send, from every tool. Record the address, reason, scope, date and source. Load it into a new provider before the first campaign goes out. An import or a purchase must not clear an entry. Only the person can, by subscribing again.
+Check a single suppression store before every send, from every tool. Record the address, reason, scope, date and source. Load it into a new provider before the first campaign goes out. An import or a purchase must not clear an entry. The person clears it by subscribing again; you may also correct an entry you can prove is wrong, such as a typo you introduced, and record why.
 
 ### Retire inactive subscribers
 
-Define an inactivity period using signals beyond opens, which image proxies can distort. When it ends, ask once whether they want to stay and stop if they do not answer. Check [bulk sender requirements](/spec/deliverability/bulk-senders/) for list identity and confirmation rules.
+Define an inactivity period using signals beyond opens, which image proxies can distort. When it ends, ask once whether they want to stay and stop if they do not answer. One re-engagement message is the limit; after that, suppress. Check [bulk sender requirements](/spec/deliverability/bulk-senders/) for list identity and confirmation rules.
+
+If someone asks for their data to be erased, you may keep a hashed form of the address on the suppression list, solely so the suppression keeps working. Keep nothing else about them, and never use the hash for sending.
 
 ## Common mistakes
 
