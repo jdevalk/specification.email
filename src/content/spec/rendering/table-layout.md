@@ -4,7 +4,7 @@ category: rendering
 summary: Use a simple presentation-table scaffold where client support requires it, without leaking table semantics into the reading experience.
 status: recommended
 order: 1
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [inline-css, responsive-layout]
 sources:
   - title: Tables in HTML email
@@ -29,7 +29,7 @@ Many email clients still render complex layouts most consistently when structure
 
 Modern layout CSS is not uniformly supported. The main reason is classic Outlook for Windows, which has used Word’s HTML engine since Outlook 2007.
 
-That client is not about to disappear. In December 2026 Microsoft extended its support from 2029 to at least 2035 and dropped the automatic switch to new Outlook planned for March 2027. Keep the table fallback until your own audience data says otherwise.
+That client is not about to disappear. In December 2026 Microsoft extended support for classic Outlook in Microsoft 365 from 2029 to at least 2035 and dropped the automatic switch to new Outlook planned for March 2027. Perpetual Outlook 2024 and LTSC 2024 still end support on 9 October 2029. Keep the table fallback until your own audience data says otherwise.
 
 ## How to implement
 
@@ -40,7 +40,7 @@ For classic Outlook, plan around these limits, which Can I email recorded in ver
 - `max-width` has no effect, or works on tables only. Give the outer table an explicit width as well.
 - Padding works on table cells only.
 - Flexbox does not work.
-- CSS background images do not load. Set a background color that keeps the text readable.
+- CSS background images do not load. Set a background colour that keeps the text readable.
 
 ## Common mistakes
 

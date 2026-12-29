@@ -1,6 +1,6 @@
 ---
 title: Classic Outlook support until at least 2035
-date: "2026-12-25"
+date: "2026-12-29"
 type: changed
 relatedSlugs: [table-layout]
 ---
