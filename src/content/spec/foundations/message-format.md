@@ -4,7 +4,7 @@ category: foundations
 summary: Every message must use the standard header and body structure, valid line endings, and legal field syntax before it enters SMTP.
 status: required
 order: 1
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [header-fields, mime-multipart]
 sources:
   - title: "RFC 6532 — Internationalized email headers"

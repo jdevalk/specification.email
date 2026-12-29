@@ -1,6 +1,6 @@
 ---
 title: Line endings on mail servers
-date: "2026-12-25"
+date: "2026-12-29"
 type: changed
 relatedSlugs: [message-format]
 ---
