@@ -4,7 +4,7 @@ category: internationalisation
 summary: Declare the message language and mark bidirectional runs so pronunciation, punctuation, numerals, and reading order remain correct.
 status: required
 order: 2
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [utf-8-content, reading-order]
 sources:
   - title: WCAG 2.2 — Language of Page
@@ -22,6 +22,9 @@ sources:
   - title: "Email client support for the dir attribute"
     url: https://www.caniemail.com/features/html-dir/
     publisher: Can I email
+  - title: "Email client support for the lang attribute"
+    url: https://www.caniemail.com/features/html-lang/
+    publisher: Can I email
 ---
 
 ## What it is
@@ -32,7 +35,7 @@ The `lang` attribute identifies language; `dir` and bidirectional markup establi
 
 Assistive technology chooses pronunciation from language. Bidirectional text can display punctuation, phone numbers, and embedded addresses in the wrong order without markup.
 
-Webmail shows a message inside its own page, so the root element around your text is often the client’s, in the reader’s interface language. In Can I email’s tests from November 2021, 14 of 41 client and platform pairs kept the `<body>` element, 13 replaced it with a `<div>` and 14 did not support it. An English message opened in an Arabic mailbox can then inherit right-to-left layout.
+Webmail shows a message inside its own page, so the root element around your text is often the client’s, in the reader’s interface language. In Can I email’s current tally, checked December 2026, 14 of 41 client and platform pairs keep the `<body>` element, 13 replace it with a `<div>` and 14 do not support it. An English message opened in an Arabic mailbox can then inherit right-to-left layout.
 
 ## How to implement
 
