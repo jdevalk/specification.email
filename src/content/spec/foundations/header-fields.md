@@ -4,7 +4,7 @@ category: foundations
 summary: Each message needs a valid Date, From, and globally unique Message-ID, with recipient and subject fields that match its purpose.
 status: required
 order: 2
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [message-format, header-injection, dkim-signatures]
 sources:
   - title: RFC 5322 — Originator and destination fields
@@ -13,6 +13,9 @@ sources:
   - title: "Email sender guidelines"
     url: https://support.google.com/mail/answer/81126
     publisher: Google
+  - title: RFC 6376 — DomainKeys Identified Mail Signatures
+    url: https://www.rfc-editor.org/rfc/rfc6376
+    publisher: IETF
 ---
 
 ## What it is
@@ -29,11 +32,11 @@ Set one valid `From`, an accurate `Date`, and a new `Message-ID` for each logica
 
 ### Send each field once
 
-A message may contain at most one `From`, `Sender`, `Reply-To`, `To`, `Cc`, `Subject`, `Date`, `Message-ID`, `In-Reply-To` and `References`. Put several recipients in one `To` field, separated by commas. Receivers disagree about which copy of a duplicate to show or check, so duplicates look like an attack. [DKIM](/spec/authentication/dkim-signatures/) can protect signed messages against added copies.
+A message may contain at most one `From`, `Sender`, `Reply-To`, `To`, `Cc`, `Bcc`, `Subject`, `Date`, `Message-ID`, `In-Reply-To` and `References` (RFC 5322 §3.6). Put several recipients in one `To` field, separated by commas. Receivers disagree about which copy of a duplicate to show or check, so duplicates look like an attack. [DKIM](/spec/authentication/dkim-signatures/) can protect signed messages against added copies, but only if the signer oversigns: listing a field once more in `h=` than it occurs, such as `h=from:from:`, so an added copy breaks the signature.
 
 ### Say who the message is from
 
-- `From` names the author. Do not put a mailbox there that does not belong to the author, such as a customer's address on a contact form notification. Use your own address and put theirs in `Reply-To`.
+- `From` names the author. Gmail’s sender guidelines say it should hold one address. Do not put a mailbox there that does not belong to the author, such as a customer's address on a contact form notification. Use your own address and put theirs in `Reply-To`.
 - If someone else transmits the message for the author, name them in `Sender`. A `From` with more than one address must have a `Sender`.
 - Keep the display name short, recognisable and the same between messages. Do not put a different email address, a subject line or a verification symbol in it.
 
@@ -50,4 +53,4 @@ A reply should carry `In-Reply-To` with the `Message-ID` it answers, and `Refere
 
 ## Verification
 
-View raw source in two mailbox providers. Confirm the fields parse, that each occurs once, represent the intended identities, and produce the expected reply and thread behavior.
+View raw source in two mailbox providers. Confirm the fields parse, that each occurs once, represent the intended identities, and produce the expected reply and thread behaviour.

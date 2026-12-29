@@ -1,6 +1,6 @@
 ---
 title: Sender identity and threading headers
-date: "2026-12-25"
+date: "2026-12-29"
 type: changed
 relatedSlugs: [header-fields]
 ---
