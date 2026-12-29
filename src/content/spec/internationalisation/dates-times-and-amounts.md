@@ -10,8 +10,8 @@ sources:
   - title: "Date formats"
     url: https://www.w3.org/International/questions/qa-date-format
     publisher: W3C
-  - title: "WorkingWithTimeZones"
-    url: https://www.w3.org/International/wiki/WorkingWithTimeZones
+  - title: "Working with Time and Timezones"
+    url: https://www.w3.org/TR/timezone/
     publisher: W3C
   - title: "Language Tags and Locale Identifiers for the World Wide Web"
     url: https://www.w3.org/TR/ltli/
