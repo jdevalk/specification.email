@@ -4,7 +4,7 @@ category: authentication
 summary: Publish one bounded SPF policy that authorizes legitimate envelope senders without exceeding DNS lookup limits or permitting the world.
 status: required
 order: 1
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [dkim-signatures, dmarc-policy]
 sources:
   - title: RFC 7208 — Sender Policy Framework
@@ -41,7 +41,7 @@ A softfail does not weaken DMARC. A message that fails both SPF and DKIM still f
 ### Avoid terms that break
 
 - Do not publish `ptr`. RFC 7208 says it should not be used: it is slow and unreliable.
-- Receivers should allow only two lookups that return no answer, called void lookups. A third produces `permerror`, even when you are well under the limit of ten.
+- RFC 7208 says receivers should limit lookups that return no answer, called void lookups, to two, and the limit may be configurable. A third void lookup can produce `permerror`, even when you are well under the limit of ten, so stay within two.
 - An `include` of a domain that has no SPF record produces `permerror` for your whole record when evaluation reaches it.
 
 ### Remove senders you no longer use

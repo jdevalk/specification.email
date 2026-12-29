@@ -1,6 +1,6 @@
 ---
 title: SPF endings, void lookups and abandoned includes
-date: "2026-12-25"
+date: "2026-12-29"
 type: changed
 relatedSlugs: [sender-policy-framework]
 ---
