@@ -4,7 +4,7 @@ category: authentication
 summary: Publish DNSSEC-signed TLSA records for your MX hosts so sending servers can verify their certificates without trusting the CA system alone.
 status: recommended
 order: 7
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [starttls, mta-sts, tls-reporting]
 sources:
   - title: RFC 7672 — SMTP Security via Opportunistic DANE TLS
@@ -39,9 +39,9 @@ Two DNS zones are involved, and they are often run by different parties. The MX 
 
 A provider with signed TLSA records protects the connection to its own servers. It cannot protect the step before that. If `example.com` is unsigned, an attacker who can forge DNS answers can send mail to a different MX host, and DANE never gets to check the right one. RFC 7672 says DANE can authenticate delivery to the intended domain only when the MX lookup is itself validated.
 
-Sign your own domain even if you do not run a mail server and even if your provider has no TLSA records yet. DNSSEC also lets receivers that validate detect forged SPF, DKIM and DMARC answers. It does not encrypt anything.
+Sign your own domain even if you do not run a mail server and even if your provider has no TLSA records yet. The website specification rates DNSSEC optional for the web, where certificate transparency and CAA do the work; for mail it is load-bearing, because DANE validation of the MX host starts from your signed MX record. DNSSEC also lets receivers that validate detect forged SPF, DKIM and DMARC answers. It does not encrypt anything.
 
-Signing adds a way to fail. If signatures expire or the DS record at your registrar no longer matches your keys, senders that validate must hold your mail until you fix it. Use a DNS host that re-signs automatically. The [DNSSEC page](https://specification.website/spec/security/dnssec/) of the website specification covers setup.
+Signing adds a way to fail. If signatures expire or the DS record at your registrar no longer matches your keys, senders that validate defer your mail and eventually bounce it; senders that do not validate may still deliver. Publish the DS record at your registrar and keep it matching your keys. Use a DNS host that re-signs automatically. The [DNSSEC page](https://specification.website/spec/security/dnssec/) of the website specification covers setup.
 
 ## Common mistakes
 

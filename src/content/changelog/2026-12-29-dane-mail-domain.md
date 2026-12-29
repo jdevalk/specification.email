@@ -1,6 +1,6 @@
 ---
 title: DNSSEC for the mail domain
-date: "2026-12-25"
+date: "2026-12-29"
 type: changed
 relatedSlugs: [dane-for-smtp]
 ---
