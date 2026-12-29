@@ -31,8 +31,8 @@ sources:
   - title: Learn about the deprecation of the old Postmaster Tools interface
     url: https://support.google.com/mail/answer/16594218
     publisher: Google
-  - title: Smart Network Data Services and Junk Mail Reporting Program
-    url: https://substrate.office.com/ip-domain-management-snds/snds
+  - title: Smart Network Data Services FAQ
+    url: https://substrate.office.com/ip-domain-management-snds/SNDS/FAQ
     publisher: Microsoft
   - title: "Postmaster information for iCloud Mail"
     url: https://support.apple.com/en-us/102322
@@ -55,9 +55,9 @@ Check [bulk sender requirements](/spec/deliverability/bulk-senders/) for provide
 
 Register before you have a problem: the tools ask you to prove control of the domain or IP address first. Reviewed on 25 December 2026:
 
-- **Gmail: Postmaster Tools.** Register your domain. It shows compliance status, spam rate, authentication and delivery errors, all in aggregate.
-- **Yahoo: Complaint Feedback Loop.** Register each DKIM signing domain. You get a report for each complaint. Registration by IP address is no longer offered.
-- **Outlook.com: Smart Network Data Services (SNDS) and Junk Mail Reporting Program (JMRP).** Request access to your IP addresses in SNDS for per-address data such as volume, complaint rate and filter results. Enrol separately in JMRP to receive a report when a user junks your mail; SNDS access alone does not bring those reports.
+- **Gmail: Postmaster Tools.** Register your domain. It shows compliance status, spam rate, authentication and delivery errors, all in aggregate: you cannot trace a complaint to a person. Add a `Feedback-ID` header to see spam rates per campaign. That needs a verified DKIM domain and enough volume, and covers only @gmail.com addresses.
+- **Yahoo: Complaint Feedback Loop.** Register each DKIM signing domain. You get a report for each complaint about mail signed by that domain. Registration by IP address is no longer offered.
+- **Outlook.com: Smart Network Data Services (SNDS) and Junk Mail Reporting Program (JMRP).** Request access to your IP addresses in SNDS for per-address data such as volume, complaint rate and filter results. Enrol your IP ranges separately in JMRP to receive a report when a user junks your mail: SNDS shows the complaint rate, not the individual complaints.
 - **iCloud: none.** Apple offers no feedback loop. Use its SMTP errors and your own unsubscribe and bounce figures.
 
 If a mail provider sends for you, ask which of these it has registered and who reads the results.
@@ -69,13 +69,6 @@ Read the figures with care:
 - **Do not rely on Gmail's domain and IP reputation ratings.** Google has left them out of the current Postmaster Tools and plans to retire them with the old interface.
 
 Compare the dashboards with your own rejections and deferrals per destination, and set an alert for sudden changes.
-
-### Know what each provider sends
-
-- **Yahoo** reports individual complaints for domains enrolled in its Complaint Feedback Loop. The mail must be DKIM-signed.
-- **Gmail** gives aggregate rates only, in Postmaster Tools. Add a `Feedback-ID` header to see them per campaign; that works for large-volume senders whose DKIM domain is verified in Postmaster Tools, above Google’s volume thresholds, and only covers @gmail.com addresses. You cannot trace them to a person.
-- **Microsoft** reports individual complaints through the Junk Mail Reporting Program (JMRP), which you enrol in per sending IP range. SNDS is the separate reputation dashboard; it does not carry complaints.
-- **iCloud Mail** has no feedback loop.
 
 ### Read the report format
 
