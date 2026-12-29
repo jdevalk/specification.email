@@ -4,7 +4,7 @@ category: rendering
 summary: Keep text, logos and controls legible when clients invert colors or ignore dark mode styles.
 status: recommended
 order: 4
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [color-and-contrast, inline-css, image-blocking]
 sources:
   - title: "Email client support for prefers-color-scheme"
@@ -26,7 +26,7 @@ sources:
 
 ## What it is
 
-Mail clients may replace the message background, transform selected colors or honor a sender’s dark palette. A `prefers-color-scheme` block covers only the last case: Can I email found it unsupported in 25 of 43 client and platform pairs, including every Gmail one (tested in March 2023).
+Mail clients may replace the message background, transform selected colors or honor a sender’s dark palette. A `prefers-color-scheme` block covers only the last case: Can I email found it unsupported in 25 of 43 client and platform pairs, including every Gmail one (Can I email’s current tally, checked December 2026).
 
 ## Why it matters
 
