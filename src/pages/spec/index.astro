@@ -1,9 +1,18 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "~/layouts/BaseLayout.astro";
+import TopicRow from "~/components/TopicRow.astro";
 import { categories } from "~/lib/site";
 
-const topics = await getCollection("spec", ({ data }) => !data.draft);
+const topics = (await getCollection("spec", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
+);
+const groups = categories
+  .map((category) => ({
+    category,
+    items: topics.filter((topic) => topic.data.category === category.slug),
+  }))
+  .filter(({ items }) => items.length > 0);
 ---
 
 <BaseLayout
@@ -18,24 +27,36 @@ const topics = await getCollection("spec", ({ data }) => !data.draft);
       </p>
     </div>
   </header>
-  <section class="container section">
-    <div class="grid">
+  <div class="container section topic-index">
+    <nav class="checklist-jumps" aria-label="Categories on this page">
       {
-        categories.map((category) => {
-          const count = topics.filter(
-            (topic) => topic.data.category === category.slug,
-          ).length;
-          return (
-            <a class="card" href={`/spec/${category.slug}/`}>
-              <>
-                <span class="count">{count} topics</span>
-                <h2>{category.title}</h2>
-                <p>{category.summary}</p>
-              </>
-            </a>
-          );
-        })
+        groups.map(({ category, items }) => (
+          <a href={`#${category.slug}`}>
+            {category.title} ({items.length})
+          </a>
+        ))
       }
-    </div>
-  </section>
+    </nav>
+    {
+      groups.map(({ category, items }) => (
+        <section class="topic-group" aria-labelledby={category.slug}>
+          <h2 id={category.slug}>
+            <a href={`/spec/${category.slug}/`}>{category.title}</a>
+          </h2>
+          <p class="section-intro">{category.summary}</p>
+          <div class="topic-list">
+            {items.map((topic) => (
+              <TopicRow
+                href={`/spec/${category.slug}/${topic.data.slug ?? topic.id.split("/").pop()}/`}
+                title={topic.data.title}
+                summary={topic.data.summary}
+                status={topic.data.status}
+                heading="h3"
+              />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
 </BaseLayout>

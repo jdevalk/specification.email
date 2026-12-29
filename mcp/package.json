@@ -11,6 +11,8 @@
     "dev": "wrangler dev --port 31338",
     "predeploy": "npm run build:data",
     "deploy": "wrangler deploy",
+    "pretest": "npm run build:data",
+    "test": "node --experimental-strip-types --import ./ts-resolve-hook.mjs --test scripts/test-protocol.mjs",
     "pretypecheck": "npm run build:data",
     "typecheck": "tsc --noEmit",
     "predry-run": "npm run build:data",
@@ -20,8 +22,8 @@
     "yaml": "^2.8.1"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20260820.1",
+    "@cloudflare/workers-types": "^5.20261223.1",
     "typescript": "^6.0.3",
-    "wrangler": "^4.124.0"
+    "wrangler": "^4.177.0"
   }
 }

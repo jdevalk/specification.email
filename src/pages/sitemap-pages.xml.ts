@@ -10,6 +10,7 @@ const pages = [
   "/about/",
   "/contribute/",
   "/mcp/",
+  "/privacy/",
   "/search/",
 ];
 export const GET: APIRoute = () => {

@@ -9,7 +9,8 @@ It follows the product architecture of [The Website Specification](https://speci
 Topic Markdown under `src/content/spec/` generates:
 
 - browsable HTML topic and category pages;
-- an interactive checklist and Markdown download;
+- a social image per topic and category, built into `public/og/` and not committed;
+- an interactive checklist that saves progress in the browser, and a Markdown download;
 - per-topic Markdown alternates;
 - category sitemaps, schema graph, schema map, RSS, and `llms.txt`;
 - `llms-full.txt` and an OKF bundle;
@@ -27,8 +28,13 @@ npm run mcp:dev         # MCP Worker: http://localhost:31338
 npm run build
 npm run check
 npm run mcp:typecheck
+npm run mcp:test
 npm run mcp:dry-run
 ```
+
+## Markdown for agents
+
+Every topic has a Markdown copy at `/spec/<category>/<slug>.md`. A client that sends `Accept: text/markdown` to the normal URL gets the same file; `/` answers with `llms.txt` and `/checklist/` with `checklist.md`. `functions/_middleware.ts` does this, and `public/_routes.json` keeps Functions off every other path, so **a new Function needs its path added there**. Run `npm run test:markdown` after a build to test it.
 
 ## Analytics
 
@@ -52,6 +58,31 @@ Configuration lives in the Cloudflare Pages project, not in this repository:
 | `DIAGNOSTICS_DB`                   | D1 binding     | Rate-limit counters; if unavailable, nothing is sent  |
 
 Run `npm run functions:typecheck` and `npm run diagnostics:test` (end-to-end against a mock upstream; takes about three minutes) after changing the tunnel.
+
+## Checklist exports
+
+Both specification.website and specification.email publish the same versioned format at `/export/v1/checklist.json` and `/export/v1/checklist.csv`. These files contain the full published checklist in page order. Browser progress stays private.
+
+JSON contains `version` (1), `title`, `url`, `license`, `updated` (the newest item date), `count`, `categories` and `items`. Each category has an `id`, `title`, `summary` and `url`.
+
+| Item field and CSV column | Meaning                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------ |
+| `id`                      | Topic slug. Pair it with the site origin when combining exports.                     |
+| `title`                   | Topic title                                                                          |
+| `category`                | Category ID                                                                          |
+| `status`                  | `required`, `recommended`, `optional` or `avoid`                                     |
+| `summary`                 | Short description                                                                    |
+| `url`                     | Absolute HTML URL                                                                    |
+| `markdown`                | Absolute Markdown URL                                                                |
+| `updated`                 | YYYY-MM-DD. A missing date is null in JSON and empty in CSV.                         |
+| `sources`                 | Objects with title, URL and nullable publisher in JSON. Space-separated URLs in CSV. |
+| `related`                 | Array of topic IDs in JSON. Space-separated IDs in CSV.                              |
+
+CSV uses UTF-8, a header row, quoted fields and CRLF line endings. Read columns by name. New columns may be appended within v1. Breaking changes require a new versioned path.
+
+## Privacy page
+
+`src/pages/privacy/index.astro` describes what the site collects, forwards, and stores in the browser. Update it, and its date, in the same pull request as any change to analytics, diagnostics, logging, or browser storage.
 
 ## MCP tools
 
