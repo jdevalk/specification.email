@@ -5,7 +5,8 @@ summary: Publish DMARC, align SPF or DKIM with the visible From domain, monitor 
 status: required
 order: 3
 updated: "2026-12-13"
-relatedSlugs: [sender-policy-framework, dkim-signatures, non-sending-domains]
+relatedSlugs:
+  [sender-policy-framework, dkim-signatures, non-sending-domains, authentication-results]
 sources:
   - title: "RFC 9989 — DMARC alignment and policy"
     url: https://www.rfc-editor.org/rfc/rfc9989.html

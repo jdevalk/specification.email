@@ -5,7 +5,7 @@ summary: Sign outgoing mail with DKIM using aligned domains, protected private k
 status: required
 order: 2
 updated: "2026-12-29"
-relatedSlugs: [sender-policy-framework, dmarc-policy]
+relatedSlugs: [sender-policy-framework, dmarc-policy, authentication-results]
 sources:
   - title: "RFC 8301 — DKIM algorithms and key sizes"
     url: https://www.rfc-editor.org/rfc/rfc8301.html

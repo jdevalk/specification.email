@@ -5,7 +5,7 @@ summary: Publish one bounded SPF policy that authorizes legitimate envelope send
 status: required
 order: 1
 updated: "2026-12-29"
-relatedSlugs: [dkim-signatures, dmarc-policy]
+relatedSlugs: [dkim-signatures, dmarc-policy, authentication-results]
 sources:
   - title: RFC 7208 — Sender Policy Framework
     url: https://www.rfc-editor.org/rfc/rfc7208
