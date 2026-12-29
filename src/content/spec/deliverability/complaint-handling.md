@@ -25,6 +25,15 @@ sources:
   - title: "Feedback Loop"
     url: https://support.google.com/mail/answer/6254652
     publisher: Google
+  - title: Postmaster Tools dashboards
+    url: https://support.google.com/mail/answer/14668346
+    publisher: Google
+  - title: Learn about the deprecation of the old Postmaster Tools interface
+    url: https://support.google.com/mail/answer/16594218
+    publisher: Google
+  - title: Smart Network Data Services and Junk Mail Reporting Program
+    url: https://substrate.office.com/ip-domain-management-snds/snds
+    publisher: Microsoft
   - title: "Postmaster information for iCloud Mail"
     url: https://support.apple.com/en-us/102322
     publisher: Apple
@@ -41,6 +50,25 @@ Mailing a complainer again ignores an explicit negative signal and increases the
 ## How to implement
 
 Check [bulk sender requirements](/spec/deliverability/bulk-senders/) for provider-specific thresholds. Track aggregate spam rates even when a provider does not identify individual recipients. Register authenticated domains for available feedback loops. When a report identifies a subscriber, match it privately to the recipient and suppress further marketing from that stream immediately. Segment metrics by source, campaign and acquisition path.
+
+### Enrol in provider monitoring
+
+Register before you have a problem: the tools ask you to prove control of the domain or IP address first. Reviewed on 25 December 2026:
+
+- **Gmail: Postmaster Tools.** Register your domain. It shows compliance status, spam rate, authentication and delivery errors, all in aggregate.
+- **Yahoo: Complaint Feedback Loop.** Register each DKIM signing domain. You get a report for each complaint. Registration by IP address is no longer offered.
+- **Outlook.com: Smart Network Data Services (SNDS) and Junk Mail Reporting Program (JMRP).** Request access to your IP addresses in SNDS for per-address data such as volume, complaint rate and filter results. Enrol separately in JMRP to receive a report when a user junks your mail; SNDS access alone does not bring those reports.
+- **iCloud: none.** Apple offers no feedback loop. Use its SMTP errors and your own unsubscribe and bounce figures.
+
+If a mail provider sends for you, ask which of these it has registered and who reads the results.
+
+Read the figures with care:
+
+- **Accepted is not delivered to the inbox.** A `250` reply means the server took the message. It may still go to spam.
+- **A low Gmail spam rate can be bad news.** The rate counts complaints about mail that reached the inbox. If Gmail already sends most of your mail to spam, few people are left to complain.
+- **Do not rely on Gmail's domain and IP reputation ratings.** Google has left them out of the current Postmaster Tools and plans to retire them with the old interface.
+
+Compare the dashboards with your own rejections and deferrals per destination, and set an alert for sudden changes.
 
 ### Know what each provider sends
 
@@ -73,7 +101,8 @@ Reports can be forged to make you suppress someone. Confirm that the report pass
 - Logging entire message bodies unnecessarily.
 - Parsing only the recipient address and dropping reports where it was removed.
 - Averaging transactional and marketing streams together.
+- Opening the provider dashboards for the first time after mail has been blocked.
 
 ## Verification
 
-Inject a synthetic complaint into the processing path and confirm the address is excluded from the affected marketing stream across sending applications. Repeat it with the recipient address removed, and with a report from a domain you never enrolled with. The first must still suppress and the second must not. Verify an aggregate report cannot suppress an individual recipient.
+Inject a synthetic complaint into the processing path and confirm the address is excluded from the affected marketing stream across sending applications. Repeat it with the recipient address removed, and with a report from a domain you never enrolled with. The first must still suppress and the second must not. Verify an aggregate report cannot suppress an individual recipient. For each provider above, name the person with access and confirm the current sending domains and IP addresses are registered.
