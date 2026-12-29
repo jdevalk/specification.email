@@ -4,7 +4,7 @@ category: rendering
 summary: Inline critical presentation, keep selectors simple, and design fallbacks for clients that remove style blocks or ignore unsupported properties.
 status: recommended
 order: 2
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [table-layout, responsive-layout]
 sources:
   - title: CSS support in email clients
@@ -34,7 +34,7 @@ Inline typography, spacing, colors, and table rules that are essential to compre
 
 A browser skips a declaration it does not understand. Gmail can discard far more:
 
-- A syntax error discards the entire style block. Gmail counts range queries such as `(width >= 500px)`, selectors such as `:is()` and colors such as `oklch()` as errors. Write `(min-width: 500px)` and `rgb(255, 0, 0)`.
+- A syntax error discards the entire style block. Gmail counts range queries such as `(width >= 500px)`, selectors such as `:is()` and colours such as `oklch()` as errors. Write `(min-width: 500px)` and `rgb(255, 0, 0)`.
 - All style blocks together may hold 16,384 characters. The block that passes the limit is dropped, with every block after it.
 - Blocks inside `<body>` are removed. Put them in `<head>`.
 - Accounts from other providers in the Gmail app get inline styles only, without media queries.
@@ -44,7 +44,7 @@ Keep blocks small and put riskier rules in a separate, later one, so that an err
 
 ### Web fonts
 
-Treat a web font as optional. Gmail removes `@font-face`, and Can I email found it unsupported in 31 of 41 client and platform pairs (tested in December 2023). List widely installed fallbacks in the inline `font-family`, ending in a generic family. Check that buttons and columns still fit in the fallback font.
+Treat a web font as optional. Gmail removes `@font-face`, and Can I email found it unsupported in 31 of 41 client and platform pairs (Can I email’s current tally, checked December 2026). List widely installed fallbacks in the inline `font-family`, ending in a generic family. Check that buttons and columns still fit in the fallback font. In classic Outlook, an element styled with a web font ignores the rest of the stack and falls back to Times New Roman; set `mso-generic-font-family` and `mso-font-alt` so it falls back to your chosen font instead.
 
 ## Common mistakes
 

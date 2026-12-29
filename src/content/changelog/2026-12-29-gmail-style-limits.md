@@ -1,6 +1,6 @@
 ---
 title: Gmail style limits and web fonts
-date: "2026-12-25"
+date: "2026-12-29"
 type: changed
 relatedSlugs: [inline-css]
 ---
