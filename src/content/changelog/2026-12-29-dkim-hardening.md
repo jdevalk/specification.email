@@ -1,6 +1,6 @@
 ---
 title: DKIM body length, extra headers and key rotation
-date: "2026-12-25"
+date: "2026-12-29"
 type: changed
 relatedSlugs: [dkim-signatures]
 ---

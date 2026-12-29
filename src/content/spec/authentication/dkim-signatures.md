@@ -4,7 +4,7 @@ category: authentication
 summary: Sign outgoing mail with DKIM using aligned domains, protected private keys, rotating selectors, and canonicalization that survives normal transit.
 status: required
 order: 2
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [sender-policy-framework, dmarc-policy]
 sources:
   - title: "RFC 8301 — DKIM algorithms and key sizes"
