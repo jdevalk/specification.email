@@ -8,21 +8,24 @@ import BaseLayout from "~/layouts/BaseLayout.astro";
 >
   <header class="page-head">
     <div class="container">
-      <h1>Find a requirement</h1><p class="lede">
+      <h1>Find a requirement</h1>
+      <p class="lede">
         Search titles, summaries, implementation guidance, mistakes, verification steps, and
         source names.
       </p>
     </div>
   </header>
   <section class="narrow section">
-    <label for="search-input">Search the specification</label><input
+    <label for="search-input">Search the specification</label>
+    <input
       class="search-box"
       id="search-input"
       autofocus
       type="search"
       placeholder="Try DKIM, dark mode, unsubscribe…"
       autocomplete="off"
-    /><div id="search-results" class="search-results" aria-live="polite"></div>
+    />
+    <div id="search-results" class="search-results" aria-live="polite"></div>
   </section>
   <script is:inline src="/search.js"></script>
 </BaseLayout>

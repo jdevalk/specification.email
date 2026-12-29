@@ -148,9 +148,13 @@ const defaultGraph = {
     <Diagnostics />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main">
+      Skip to main content
+    </a>
     {!bare && <SiteHeader />}
-    <main id="main"><slot /></main>
+    <main id="main">
+      <slot />
+    </main>
     <aside class="sibling-banner" aria-label="Related specification">
       <div class="container sibling-banner-inner">
         <div>
@@ -171,12 +175,10 @@ const defaultGraph = {
     </aside>
     <SiteFooter />
     <script is:inline src="/theme-toggle.js" defer></script>
-    {
-      /* WebMCP: feature-detect before fetching. The payload is only useful to a
+    {/* WebMCP: feature-detect before fetching. The payload is only useful to a
         browser that exposes modelContext, so the guard injects it rather than
         every visitor downloading it to run the same check and bail. Guard text
-        is constant; the per-build SRI rides in data-. */
-    }
+        is constant; the per-build SRI rides in data-. */}
     <script
       is:inline
       data-webmcp-src={webmcpSrc}

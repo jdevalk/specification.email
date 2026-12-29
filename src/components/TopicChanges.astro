@@ -20,22 +20,16 @@ const changes = (
   .slice(0, 5);
 ---
 
-{
-  changes.length > 0 && (
-    <section
-      class="topic-changes"
-      aria-labelledby="topic-changes-title"
-      data-pagefind-ignore
-    >
-      <h2 id="topic-changes-title">Changelog entries mentioning this topic</h2>
-      <ul>
-        {changes.map((change) => (
-          <li>
-            <time datetime={change.data.date}>{change.data.date}</time>
-            <a href={`/changelog/#${change.id}`}>{change.data.title}</a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
+{changes.length > 0 && (
+  <section class="topic-changes" aria-labelledby="topic-changes-title" data-pagefind-ignore>
+    <h2 id="topic-changes-title">Changelog entries mentioning this topic</h2>
+    <ul>
+      {changes.map((change) => (
+        <li>
+          <time datetime={change.data.date}>{change.data.date}</time>
+          <a href={`/changelog/#${change.id}`}>{change.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

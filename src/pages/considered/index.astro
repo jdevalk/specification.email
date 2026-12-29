@@ -28,45 +28,44 @@ const groups = consideredReasonOrder
 >
   <header class="page-head">
     <div class="container">
-      <h1>Considered, not included</h1><p class="lede">
+      <h1>Considered, not included</h1>
+      <p class="lede">
         A specification should show its boundaries. These technologies are real, but not yet
         universal enough, testable enough, or in scope.
       </p>
     </div>
   </header>
   <div class="narrow section considered">
-    {
-      groups.map((group) => (
-        <section aria-labelledby={`reason-${group.reason}`}>
-          <h2 id={`reason-${group.reason}`}>{consideredReasonLabel[group.reason]}</h2>
-          <p class="section-intro">{consideredReasonBlurb[group.reason]}</p>
-          <ol class="timeline">
-            {group.items.map(({ entry, Content }) => (
-              <li id={entry.id}>
-                <time datetime={entry.data.date}>Decided {entry.data.date}</time>
-                <h3>{entry.data.title}</h3>
-                <div class="prose">
-                  <Content />
-                  {entry.data.revisit && (
-                    <p>
-                      <strong>Revisit when:</strong> {entry.data.revisit}
-                    </p>
-                  )}
-                  {entry.data.sources.map((source) => (
-                    <p>
-                      Source:{" "}
-                      <a href={source.url} rel="external">
-                        {source.title}
-                      </a>
-                      {source.publisher ? ` — ${source.publisher}` : ""}
-                    </p>
-                  ))}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))
-    }
+    {groups.map((group) => (
+      <section aria-labelledby={`reason-${group.reason}`}>
+        <h2 id={`reason-${group.reason}`}>{consideredReasonLabel[group.reason]}</h2>
+        <p class="section-intro">{consideredReasonBlurb[group.reason]}</p>
+        <ol class="timeline">
+          {group.items.map(({ entry, Content }) => (
+            <li id={entry.id}>
+              <time datetime={entry.data.date}>Decided {entry.data.date}</time>
+              <h3>{entry.data.title}</h3>
+              <div class="prose">
+                <Content />
+                {entry.data.revisit && (
+                  <p>
+                    <strong>Revisit when:</strong> {entry.data.revisit}
+                  </p>
+                )}
+                {entry.data.sources.map((source) => (
+                  <p>
+                    Source:{" "}
+                    <a href={source.url} rel="external">
+                      {source.title}
+                    </a>
+                    {source.publisher ? ` — ${source.publisher}` : ""}
+                  </p>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
   </div>
 </BaseLayout>

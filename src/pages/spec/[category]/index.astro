@@ -25,26 +25,26 @@ const topics = (
 >
   <header class="page-head">
     <div class="container">
-      <nav class="breadcrumb"><a href="/spec/">All topics</a> / {info.title}</nav><h1>
-        {info.title}
-      </h1><p class="lede">{info.summary}</p>
+      <nav class="breadcrumb">
+        <a href="/spec/">All topics</a> / {info.title}
+      </nav>
+      <h1>{info.title}</h1>
+      <p class="lede">{info.summary}</p>
     </div>
   </header>
   <section class="container section">
     <div class="topic-list">
-      {
-        topics.map((topic) => {
-          const slug = topic.data.slug ?? topic.id.split("/").pop();
-          return (
-            <TopicRow
-              href={`/spec/${category}/${slug}/`}
-              title={topic.data.title}
-              summary={topic.data.summary}
-              status={topic.data.status}
-            />
-          );
-        })
-      }
+      {topics.map((topic) => {
+        const slug = topic.data.slug ?? topic.id.split("/").pop();
+        return (
+          <TopicRow
+            href={`/spec/${category}/${slug}/`}
+            title={topic.data.title}
+            summary={topic.data.summary}
+            status={topic.data.status}
+          />
+        );
+      })}
     </div>
   </section>
 </BaseLayout>

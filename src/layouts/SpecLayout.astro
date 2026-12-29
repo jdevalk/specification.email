@@ -102,9 +102,8 @@ const graph = {
   <header class="page-head">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/spec/">All topics</a> / <a href={`/spec/${category}/`}
-          >{categoryInfo?.title}</a
-        >
+        <a href="/spec/">All topics</a> /{" "}
+        <a href={`/spec/${category}/`}>{categoryInfo?.title}</a>
       </nav>
       <h1>{title}</h1>
       <p class="lede">{summary}</p>
@@ -113,38 +112,34 @@ const graph = {
   <div class="container section spec-shell">
     <article class="prose" data-pagefind-body>
       <slot />
-      {
-        related.length > 0 && (
-          <section
-            class="related-topics"
-            aria-labelledby="related-title"
-            data-pagefind-ignore
-          >
-            <h2 id="related-title">Related topics</h2>
-            <ul>
-              {related.map((topic) => (
-                <li>
-                  <a href={topic.href}>{topic.title}</a>
-                  <StatusBadge status={topic.status} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
+      {related.length > 0 && (
+        <section
+          class="related-topics"
+          aria-labelledby="related-title"
+          data-pagefind-ignore
+        >
+          <h2 id="related-title">Related topics</h2>
+          <ul>
+            {related.map((topic) => (
+              <li>
+                <a href={topic.href}>{topic.title}</a>
+                <StatusBadge status={topic.status} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section class="sources" aria-labelledby="sources-title">
         <h2 id="sources-title">Sources</h2>
         <ol>
-          {
-            sources.map((source) => (
-              <li>
-                <a href={source.url} rel="external">
-                  {source.title}
-                </a>
-                {source.publisher ? ` — ${source.publisher}` : ""}
-              </li>
-            ))
-          }
+          {sources.map((source) => (
+            <li>
+              <a href={source.url} rel="external">
+                {source.title}
+              </a>
+              {source.publisher ? ` — ${source.publisher}` : ""}
+            </li>
+          ))}
         </ol>
       </section>
       <TopicChanges category={category} slug={slug} />
@@ -153,50 +148,52 @@ const graph = {
       <StatusBadge status={status} />
       <dl>
         <div>
-          <dt>Category</dt><dd><a href={`/spec/${category}/`}>{categoryInfo?.title}</a></dd>
+          <dt>Category</dt>
+          <dd>
+            <a href={`/spec/${category}/`}>{categoryInfo?.title}</a>
+          </dd>
         </div>
-        {
-          updated && (
-            <div>
-              <>
-                <dt>Updated</dt>
-                <dd>
-                  <time datetime={updated}>{updated}</time>
-                </dd>
-              </>
-            </div>
-          )
-        }
+        {updated && (
+          <div>
+            <>
+              <dt>Updated</dt>
+              <dd>
+                <time datetime={updated}>{updated}</time>
+              </dd>
+            </>
+          </div>
+        )}
         <div>
-          <dt>For agents</dt><dd><a href={`/spec/${category}/${slug}.md`}>Markdown</a></dd>
+          <dt>For agents</dt>
+          <dd>
+            <a href={`/spec/${category}/${slug}.md`}>Markdown</a>
+          </dd>
         </div>
         <div>
           <dt>Spot a problem?</dt>
           <dd>
-            {
-              sourcePath && (
-                <>
-                  <a href={`${site.repo}/edit/main/${sourcePath}`} rel="external">
-                    Edit this page on GitHub
-                  </a>
-                  <br />
-                </>
-              )
-            }
-            <a href={reportUrl} rel="external">Report a problem on GitHub</a>
+            {sourcePath && (
+              <>
+                <a href={`${site.repo}/edit/main/${sourcePath}`} rel="external">
+                  Edit this page on GitHub
+                </a>
+                <br />
+              </>
+            )}
+            <a href={reportUrl} rel="external">
+              Report a problem on GitHub
+            </a>
           </dd>
         </div>
       </dl>
       <nav class="topic-contents" aria-labelledby="contents-title">
         <h2 id="contents-title">On this page</h2>
         <ul>
-          {
-            contents.map((entry) => (
-              <li>
-                <a href={`#${entry.id}`}>{entry.text}</a>
-              </li>
-            ))
-          }
+          {contents.map((entry) => (
+            <li>
+              <a href={`#${entry.id}`}>{entry.text}</a>
+            </li>
+          ))}
         </ul>
       </nav>
     </aside>
