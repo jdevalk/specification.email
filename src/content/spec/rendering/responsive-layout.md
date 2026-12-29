@@ -4,7 +4,7 @@ category: rendering
 summary: Messages must fit narrow screens, preserve readable type, and keep controls usable even when media queries or viewport hints are ignored.
 status: required
 order: 3
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [table-layout, color-and-contrast]
 sources:
   - title: WCAG 2.2 — Reflow
@@ -19,6 +19,12 @@ sources:
   - title: "Email client support for padding"
     url: https://www.caniemail.com/features/css-padding/
     publisher: Can I email
+  - title: "Understanding Success Criterion 2.5.5: Target Size (Enhanced)"
+    url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
+    publisher: W3C
+  - title: "Email client support for @media"
+    url: https://www.caniemail.com/features/css-at-media/
+    publisher: Can I email
 ---
 
 ## What it is
@@ -31,13 +37,13 @@ Recipients should not need horizontal scrolling or zoom to read copy and activat
 
 ## How to implement
 
-Use a fluid outer table capped at a sensible desktop width, images with `max-width:100%`, and single-column fallback order. Media queries are an extra: in Can I email’s tests from December 2023, 8 of 41 client and platform pairs ignored them and 17 supported them in part.
+Use a fluid outer table capped at a sensible desktop width, images with `max-width:100%`, and single-column fallback order. Media queries are an extra: in Can I email’s current tally, checked December 2026, 8 of 41 client and platform pairs ignore them and 17 support them in part.
 
 ### Touch targets
 
-Make each button, icon link and menu link at least 24 by 24 CSS pixels. This is the WCAG AA minimum. A smaller target passes only if a 24-pixel circle centered on it touches no other target and no other small target’s circle. Links within a sentence are exempt. For the main action, aim for 44 by 44, the AAA size.
+Make each button, icon link and menu link at least 24 by 24 CSS pixels. This is the WCAG AA minimum. A smaller target passes only if a 24-pixel circle centred on it touches no other target and no other small target’s circle, or if an equivalent control, a user-agent control or an essential presentation covers it. Links within a sentence are exempt. For the main action, aim for 44 by 44, the AAA size.
 
-Build a button as a text link inside a colored table cell. Padding on the link enlarges the clickable area, but classic Outlook applies padding to table cells only, so the button shrinks to its text there. Give the cell some padding too. Measure the link and not the colored box, because only the link is clickable.
+Build a button as a text link inside a coloured table cell. Padding on the link enlarges the clickable area, but classic Outlook applies padding to table cells only, so the button shrinks to its text there. Give the cell some padding too for looks, but cell padding does not enlarge the clickable area in classic Outlook. Measure the link and not the coloured box, because only the link is clickable.
 
 ### Text size
 

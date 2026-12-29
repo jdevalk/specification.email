@@ -1,6 +1,6 @@
 ---
 title: Touch targets and text size in email
-date: "2026-12-25"
+date: "2026-12-29"
 type: changed
 relatedSlugs: [responsive-layout]
 ---
