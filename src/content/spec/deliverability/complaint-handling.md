@@ -4,7 +4,7 @@ category: deliverability
 summary: Subscribe to available feedback loops, connect complaints to recipients safely, suppress them promptly, and monitor complaint rates by message stream.
 status: required
 order: 3
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [list-hygiene, one-click-unsubscribe]
 sources:
   - title: "Email sender guidelines FAQ"
@@ -45,7 +45,8 @@ Check [bulk sender requirements](/spec/deliverability/bulk-senders/) for provide
 ### Know what each provider sends
 
 - **Yahoo** reports individual complaints for domains enrolled in its Complaint Feedback Loop. The mail must be DKIM-signed.
-- **Gmail** gives aggregate rates only, in Postmaster Tools. Add a `Feedback-ID` header to see them per campaign. You cannot trace them to a person.
+- **Gmail** gives aggregate rates only, in Postmaster Tools. Add a `Feedback-ID` header to see them per campaign; that works for large-volume senders whose DKIM domain is verified in Postmaster Tools, above Google’s volume thresholds, and only covers @gmail.com addresses. You cannot trace them to a person.
+- **Microsoft** reports individual complaints through the Junk Mail Reporting Program (JMRP), which you enrol in per sending IP range. SNDS is the separate reputation dashboard; it does not carry complaints.
 - **iCloud Mail** has no feedback loop.
 
 ### Read the report format
@@ -60,7 +61,7 @@ RFC 5965 tells you to work from the third part first. The fields in the second a
 
 ### Make reports traceable
 
-Providers may remove the recipient's address from the report, so do not depend on finding it. Put an opaque recipient token in every message, in the local part of `Message-ID` or in the envelope sender (Return-Path), and look it up when a report arrives. A database key works. An address, or an unsalted hash of one, does not: it exposes the person.
+Providers may remove the recipient's address from the report, so do not depend on finding it. Put an opaque recipient token in every message, in the local part of `Message-ID` or in the envelope sender (Return-Path), and look it up when a report arrives. The token must still leave each `Message-ID` unique per message, as RFC 5322 requires. A database key works. An address, or an unsalted hash of one, does not: it exposes the person.
 
 ### Check before acting
 
