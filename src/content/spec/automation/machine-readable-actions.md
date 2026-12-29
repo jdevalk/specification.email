@@ -4,7 +4,7 @@ category: automation
 summary: Add structured actions only as progressive enhancement, bind them to visible content, and keep the ordinary website workflow complete.
 status: optional
 order: 2
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [calendar-invitations, safe-links]
 sources:
   - title: Schema.org EmailMessage
@@ -35,12 +35,12 @@ Describe the same entity and action the recipient can see, use canonical HTTPS d
 
 ### Gmail Promotions annotations
 
-Senders of promotional mail can describe an offer or product images for Gmail’s Promotions tab. These annotations need no registration. They appear only in personal Gmail accounts, and Gmail decides whether to show them.
+Senders of promotional mail can describe an offer or product images for Gmail’s Promotions tab. They appear only in personal Gmail accounts, and Gmail decides whether to show them. Google’s guide does not mention registration, but ESP documentation (Klaviyo, and Batch in July 2026) says image annotations require Google allowlisting, requested via p-Promo-Outreach@google.com, and that product carousels and image cards do not display to EU inboxes. Plan on the allowlist step, and do not rely on annotations for European recipients.
 
 The `DiscountOffer` and `PromotionCard` types look like Schema.org vocabulary but are Gmail’s own extensions, so do not expect other clients to read them. Keep every annotation true to the message:
 
 - Mark up only an offer, price or code that the message itself shows.
-- Give `availabilityStarts` and `availabilityEnds` a time and a UTC offset, such as `2027-01-31T23:59:59+01:00`, and make them match the visible terms. Gmail treats an expired offer as old.
+- `availabilityStarts` and `availabilityEnds` are optional. When you give them, include a time and a UTC offset, such as `2027-01-31T23:59:59+01:00`, and make them match the visible terms. Gmail treats an expired offer as old.
 - Leave out properties you cannot fill with a real value.
 
 ## Common mistakes

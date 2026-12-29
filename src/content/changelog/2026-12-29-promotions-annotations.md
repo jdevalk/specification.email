@@ -1,6 +1,6 @@
 ---
 title: Gmail Promotions annotations
-date: "2026-12-25"
+date: "2026-12-29"
 type: changed
 relatedSlugs: [machine-readable-actions]
 ---
