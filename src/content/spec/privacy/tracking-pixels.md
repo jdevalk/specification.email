@@ -5,11 +5,7 @@ summary: Assess tracking permission separately from permission to send. Minimise
 status: recommended
 order: 1
 updated: "2026-12-25"
-<<<<<<< HEAD
-relatedSlugs: [data-minimisation, consent-provenance]
-=======
 relatedSlugs: [data-minimisation, consent-provenance, link-tracking]
->>>>>>> 5aafd27 (add(privacy): click tracking and link identifiers)
 sources:
   - title: "Privacy and Electronic Communications Regulations 2003, regulation 6"
     url: https://www.legislation.gov.uk/uksi/2003/2426/regulation/6

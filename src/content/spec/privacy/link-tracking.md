@@ -4,7 +4,7 @@ category: privacy
 summary: Treat links that identify the recipient as tracking. Check that you may use them, collect little, and keep every link working without its identifiers.
 status: recommended
 order: 5
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [tracking-pixels, safe-links, consent-provenance, data-minimisation]
 sources:
   - title: "Guidelines 2/2023 on Technical Scope of Art. 5(3) of ePrivacy Directive"
@@ -25,7 +25,7 @@ sources:
 
 A tracked link records who clicked. It either goes through a redirect that logs the recipient, or carries an identifier in the address of the landing page. A campaign label shared by every recipient is different: it says which mailing worked, not who clicked.
 
-**A click being deliberate does not put it outside the rules.** The reader chose to open a page, not to report which recipient they are. The European Data Protection Board says Article 5(3) of the ePrivacy Directive applies to tracking links, including those sent by email, as it does to [tracking pixels](/spec/privacy/tracking-pixels/). That article generally requires consent, with narrow exceptions.
+**A click being deliberate does not put it outside the rules.** The reader chose to open a page, not to report which recipient they are. The European Data Protection Board treats tracking links, including those sent by email, as falling under Article 5(3) of the ePrivacy Directive, as [tracking pixels](/spec/privacy/tracking-pixels/) do, at least where the link carries an identifier for the recipient. That article generally requires consent, with narrow exceptions.
 
 ## Why it matters
 
