@@ -43,13 +43,13 @@ Record consent and confirm subscriptions. Suppress complaints and confirmed inva
 
 One "do not send" flag is not enough. It either blocks receipts for people who only left a newsletter, or lets campaigns through after a complaint. Store the reason and the scope with each entry:
 
-| Event                                                      | Stop                                                                             | Still allowed                                       |
-| ---------------------------------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Mailbox confirmed not to exist                             | All mail to the address                                                          | Nothing, until the person confirms an address again |
+| Event                                                      | Stop                                                                                                                     | Still allowed                                       |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| Mailbox confirmed not to exist                             | All mail to the address                                                                                                  | Nothing, until the person confirms an address again |
 | Spam complaint                                             | All marketing and subscription mail from that sender or brand; scope it per brand, not across every sender on a platform | Mail the person needs, such as receipts             |
-| Unsubscribe from a named list                              | That list                                                                        | Other lists they chose, and transactional mail      |
-| Unsubscribe with no list choice                            | All marketing and subscription mail                                              | Transactional mail                                  |
-| Temporary failure, or a refusal caused by your own sending | Nothing permanent at first. Retry or fix the cause; remove the address after consistent bounces over at least two weeks | All mail, once resolved                             |
+| Unsubscribe from a named list                              | That list                                                                                                                | Other lists they chose, and transactional mail      |
+| Unsubscribe with no list choice                            | All marketing and subscription mail                                                                                      | Transactional mail                                  |
+| Temporary failure, or a refusal caused by your own sending | Nothing permanent at first. Retry or fix the cause; remove the address after consistent bounces over at least two weeks  | All mail, once resolved                             |
 
 Transactional mail means messages the person's own action calls for, such as password resets and receipts. Decide what happens when someone reports one of those as spam. RFC 6449 leaves this to judgement and suggests telling the person through another channel, for example in their account.
 
