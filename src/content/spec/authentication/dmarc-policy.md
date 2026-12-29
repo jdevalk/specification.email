@@ -44,23 +44,23 @@ For domains whose users may post to [mailing lists](/spec/authentication/forward
 
 The record on your organisational domain also covers subdomains that have no DMARC record of their own. Three tags decide what applies:
 
-| Tag  | Applies to                              | If absent         |
-| ---- | --------------------------------------- | ----------------- |
-| `p`  | The domain itself                       | Treated as `none` |
-| `sp` | Subdomains that exist in DNS            | `p` applies       |
-| `np` | Subdomains that do not exist (NXDOMAIN) | `sp`, then `p`    |
+| Tag  | Applies to                              | If absent                 |
+| ---- | --------------------------------------- | ------------------------- |
+| `p`  | The domain itself                       | `none`, if `rua` is valid |
+| `sp` | Subdomains that exist in DNS            | `p` applies               |
+| `np` | Subdomains that do not exist (NXDOMAIN) | `sp`, then `p`            |
 
 `v=DMARC1; p=none; sp=none; np=reject; rua=mailto:dmarc@example.com` keeps monitoring real names while asking receivers to refuse mail from invented ones. Check your reports first for servers that send under a hostname missing from DNS. Receivers that still follow RFC 7489 ignore `np` and use `sp` or `p`.
 
-`sp` and `np` belong on the organisational domain. A subdomain with its own record uses the `p` in that record, and `sp` is ignored there.
+The `p` fallback needs a valid `rua` URI: without one, RFC 9989 says receivers do no DMARC processing for the domain at all. `sp` and `np` belong on the organisational domain. A subdomain with its own record uses the `p` in that record, and `sp` is ignored there.
 
 ### Authorise reports sent to another domain
 
-If your `rua` address is at a different organisational domain, such as a reporting service, that domain must publish a TXT record that accepts your reports. For `example.com` reporting to `vendor.example`:
+If your `rua` address is at a different organisational domain, such as a reporting service, that domain must publish a TXT record that accepts your reports. The record name ends with the full host from the `rua` address, not just its registrable domain. For `example.com` reporting to `dmarc@vendor.example`:
 
 `example.com._report._dmarc.vendor.example. TXT "v=DMARC1;"`
 
-Without it, receivers must ignore the address, and nothing tells you so. Each domain or subdomain that has its own DMARC record needs its own authorisation, unless the service publishes a wildcard at `*._report._dmarc.vendor.example`.
+Without it, receivers must ignore the address, and nothing tells you so. Each domain or subdomain that has its own DMARC record needs its own authorisation, unless the service publishes a wildcard at `*._report._dmarc.vendor.example`. If reports go to a subdomain, such as `dmarc@reports.vendor.example`, the name is `example.com._report._dmarc.reports.vendor.example`.
 
 ### Protect report data
 

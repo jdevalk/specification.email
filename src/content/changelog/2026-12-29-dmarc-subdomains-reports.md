@@ -1,6 +1,6 @@
 ---
 title: DMARC for subdomains and external report addresses
-date: "2026-12-25"
+date: "2026-12-29"
 type: changed
 relatedSlugs: [dmarc-policy]
 ---
