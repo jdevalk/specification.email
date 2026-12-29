@@ -4,7 +4,7 @@ category: lifecycle
 summary: Provide signed one-click headers and a visible body link for bulk subscription mail. Honor requests without login, redirects or confirmation.
 status: required
 order: 1
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [bulk-senders, consent-provenance]
 sources:
   - title: "Email sender guidelines"
@@ -46,9 +46,9 @@ You can list a `mailto:` address beside the HTTPS URI for clients that cannot se
 
 Include a visible unsubscribe link in the message body as well. Suppress immediately where possible. Google’s subscription guidance specifies 48 hours and Yahoo allows two days. See [bulk sender requirements](/spec/deliverability/bulk-senders/) for scope.
 
-### Preference centers
+### Preference centres
 
-A preference center lets people choose which lists to stay on. Google and Yahoo both allow the link in the message body to open one. It cannot replace the header: a header URL that opens a landing or preference page does not follow RFC 8058, even if one more click would unsubscribe.
+A preference centre lets people choose which lists to stay on. Google and Yahoo both allow the link in the message body to open one. It cannot replace the header: the header URL must unsubscribe on POST without further interaction. RFC 8058 allows that POST to go to the same URL that serves the preference page on GET, but a header URL that only opens a landing or preference page, even if one more click would unsubscribe, does not follow it.
 
 - Show each list and let people leave one or all of them. [US law](https://www.law.cornell.edu/uscode/text/15/7704) accepts such a menu for commercial mail only if it includes an option to stop everything from that sender.
 - Make “unsubscribe from all” as easy to find as the other choices.
@@ -58,11 +58,11 @@ A preference center lets people choose which lists to stay on. Google and Yahoo 
 
 ## Common mistakes
 
-- Pointing `List-Unsubscribe` at the preference center.
+- Pointing `List-Unsubscribe` at the preference centre.
 - Redirecting the POST to a login page.
 - Using the same token for unrelated subscription scopes.
 - Forgetting to sign the list headers.
 
 ## Verification
 
-Fetch the URL with GET first and verify the subscription remains active. POST `List-Unsubscribe=One-Click` twice without a session. Test both encodings and confirm repeated requests keep the intended list suppressed. Check the body link separately. In a preference center, unsubscribe from all without signing in, reopen the page, save it unchanged and confirm no list is restored. If you publish a `mailto:` address, send a request to it.
+Fetch the URL with GET first and verify the subscription remains active. POST `List-Unsubscribe=One-Click` twice without a session. Test both encodings and confirm repeated requests keep the intended list suppressed. Check the body link separately. In a preference centre, unsubscribe from all without signing in, reopen the page, save it unchanged and confirm no list is restored. If you publish a `mailto:` address, send a request to it.
