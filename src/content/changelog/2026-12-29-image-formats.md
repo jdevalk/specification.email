@@ -1,6 +1,6 @@
 ---
 title: Image formats and dimensions
-date: "2026-12-25"
+date: "2026-12-29"
 type: added
 relatedSlugs: [image-formats]
 ---
