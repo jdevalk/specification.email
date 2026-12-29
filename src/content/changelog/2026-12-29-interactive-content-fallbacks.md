@@ -1,6 +1,6 @@
 ---
 title: Fallbacks for video, forms and jump links
-date: "2026-12-25"
+date: "2026-12-29"
 type: changed
 relatedSlugs: [image-blocking]
 ---
