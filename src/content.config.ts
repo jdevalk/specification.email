@@ -33,7 +33,11 @@ const spec = defineCollection({
     sources: z.array(sourceSchema).min(1),
     order: z.number().default(100),
     draft: z.boolean().default(false),
-    updated: z.string().optional(),
+    // Emitted as sitemap <lastmod>, so it must be a plain ISO date.
+    updated: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, "updated must be a YYYY-MM-DD date")
+      .optional(),
   }),
 });
 
