@@ -4,7 +4,7 @@ category: accessibility
 summary: Make each link’s purpose clear from its label or programmatically associated context.
 status: required
 order: 4
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [semantic-structure, safe-links, image-alt-text]
 sources:
   - title: "WCAG 2.2 — Link purpose in context"

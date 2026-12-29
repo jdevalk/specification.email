@@ -1,6 +1,6 @@
 ---
 title: Link labels that survive the client
-date: "2026-12-25"
+date: "2026-12-29"
 type: changed
 relatedSlugs: [link-text]
 ---
