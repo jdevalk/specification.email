@@ -4,7 +4,7 @@ category: rendering
 summary: Keep the HTML small enough for clients to show it whole, and keep anything the reader must see away from the end of a long message.
 status: recommended
 order: 6
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [inline-css, one-click-unsubscribe, attachments]
 sources:
   - title: "CSS support in HTML emails"
@@ -21,7 +21,7 @@ Some clients cut a long message short. Gmail shows the first part, then “[Mess
 
 **Google advises keeping HTML compact to avoid clipping, but its developer guide gives no limit.** The figure usually quoted, about 102 KB of HTML, comes from developers’ own tests. The same reports include smaller messages that were clipped, some because of particular characters or a wrong encoding, and they disagree on whether size is counted before or after transfer encoding. Treat it as a warning level, not a rule.
 
-Images loaded from a server do not count towards the HTML. Inlined styles, comments, long tracked URLs and images embedded as base64 all do.
+Images loaded from a server do not count towards the HTML, and neither do images attached to the message and referenced by content ID. Inlined styles, comments, long tracked URLs and images embedded in the HTML itself as data URIs all do.
 
 ## Why it matters
 
@@ -29,7 +29,7 @@ What gets cut is the end of the message, which is where most senders put the uns
 
 ## How to implement
 
-Set a budget well below the reported figure, such as 80 KB for the HTML as sent, and fail the build when a template exceeds it. Test with real data, because an order with forty lines is much larger than the sample with two.
+Set a budget well below the reported figure, such as 80 KB for the HTML part as sent, transfer encoding included. That is the larger of the two measures and the one some reports say Gmail counts, so a budget met on that measure is met on either. Fail the build when a template exceeds it. Test with real data, because an order with forty lines is much larger than the sample with two.
 
 To reduce the size:
 
