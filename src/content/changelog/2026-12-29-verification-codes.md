@@ -1,6 +1,6 @@
 ---
 title: Verification codes and recovery links
-date: "2026-12-25"
+date: "2026-12-29"
 type: added
 relatedSlugs: [verification-codes]
 ---

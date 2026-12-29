@@ -4,7 +4,7 @@ category: security
 summary: Make emailed codes and links random, short-lived and single-use, send codes as text people can copy, and do not count email as a second factor.
 status: recommended
 order: 4
-updated: "2026-12-25"
+updated: "2026-12-29"
 relatedSlugs: [safe-links, retry-expiry, data-minimisation]
 sources:
   - title: "Digital Identity Guidelines — Authentication and authenticator management"
@@ -41,7 +41,7 @@ Whoever can read this message can often take over the account. It is also a mess
 
 **The code.** Send it as one run of live text, not as an image or one table cell per digit. It should be easy to select and copy. Since iOS 17, Safari can fill in codes received in Mail. Apple documents a format for codes in text messages but none for email, so do not add that syntax to an email.
 
-**The page.** Accept a pasted code, including one with spaces. WCAG 2.2 treats having to retype a code as a barrier to signing in.
+**The page.** Put `autocomplete="one-time-code"` on the field that takes the code. That attribute is what lets Safari and other browsers offer the code from Mail or Messages above the keyboard, so one tap fills it in instead of the reader switching apps to copy it. Accept a pasted code too, including one with spaces. WCAG 2.2 treats having to retype a code as a barrier to signing in.
 
 **Links.** Mail scanners open links automatically. A GET request must therefore not use up the token: show a page with a button and complete the action when it is pressed. See [safe links](/spec/security/safe-links/).
 
