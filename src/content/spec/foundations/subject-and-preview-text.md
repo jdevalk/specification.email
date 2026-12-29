@@ -3,8 +3,8 @@ title: Subject line and preview text
 category: foundations
 summary: Write a subject that says what this message is, and open the body with real text that still makes sense when a client shows only that line.
 status: recommended
-order: 4
-updated: "2026-12-25"
+order: 6
+updated: "2026-12-29"
 relatedSlugs: [header-fields, data-minimisation, image-alt-text]
 sources:
   - title: "Email sender guidelines"

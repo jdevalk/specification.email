@@ -1,6 +1,6 @@
 ---
 title: Subject lines and preview text
-date: "2026-12-25"
+date: "2026-12-29"
 type: added
 relatedSlugs: [subject-and-preview-text]
 ---
