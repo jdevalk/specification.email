@@ -22,7 +22,7 @@
     "yaml": "^2.8.1"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261223.1",
+    "@cloudflare/workers-types": "^5.20261225.1",
     "typescript": "^6.0.3",
     "wrangler": "^4.177.0"
   }

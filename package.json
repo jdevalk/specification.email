@@ -36,14 +36,14 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
     "@jdevalk/astro-seo-graph": "^2.2.0",
-    "@sentry/browser": "11.29.0",
-    "astro": "^7.5.3",
+    "@sentry/browser": "11.30.0",
+    "astro": "^7.5.4",
     "yaml": "^2.8.1",
     "zod": "^4.4.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@cloudflare/workers-types": "^5.20261223.1",
+    "@cloudflare/workers-types": "^5.20261225.1",
     "pagefind": "^1.6.0",
     "png-to-ico": "^3.0.2",
     "prettier": "^3.10.3",
